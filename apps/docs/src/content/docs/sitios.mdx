@@ -1,0 +1,83 @@
+---
+title: Sitios
+description: Vista para gestionar bodegas, ambientes y otros sitios vinculados al sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Sitios** permite crear, consultar, editar y eliminar sitios como bodegas, ambientes u otros espacios, además de asociarlos con áreas y centros de formación.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Sitios" icon="rows-3">
+    Muestra la lista de sitios registrados. Columnas visibles:
+    - ID
+    - Nombre del Sitio
+    - Ubicación
+    - Estado (Activo/Inactivo)
+    - Área Asociada
+    - Tipo de Sitio
+    - Número de Inventarios
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por **Nombre**, **Ubicación**, **Área** o **Tipo de Sitio** para filtrar de forma rápida y eficiente.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Nombre, Ubicación, Estado, Área, Tipo y # Inventarios. Esto brinda flexibilidad visual y personalización de la tabla.
+  </Card>
+
+  <Card title="Formulario: Nuevo Sitio" icon="plus">
+    Se abre un modal o sección lateral para registrar un nuevo sitio. Contiene:
+    - Campo de texto para el **Nombre**
+    - Campo de texto para la **Ubicación**
+    - Select para el **Estado** (Activo / Inactivo)
+    - Select para el **Área Asociada** con opción rápida para crear una nueva área
+    - Select para el **Tipo de Sitio** con opción rápida para agregar un nuevo tipo
+
+    Botones **Cancelar** y **Registrar Sitio**. El formulario mantiene el diseño coherente con el sistema.
+  </Card>
+
+  <Card title="Editar Sitio" icon="pencil">
+    Permite modificar los datos del sitio mediante un modal o formulario lateral. Los campos editables incluyen nombre, ubicación, estado, área y tipo de sitio.
+  </Card>
+
+  <Card title="Eliminar Sitio" icon="trash">
+    Permite eliminar un sitio con confirmación previa. Esta acción elimina el sitio y sus asociaciones con inventarios si las hubiera.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. La tabla inicial muestra todos los sitios con su ubicación, estado, área, tipo y cantidad de inventarios.
+2. El usuario puede:
+   - Buscar sitios por nombre, ubicación, área o tipo.
+   - Crear un nuevo sitio desde el botón **Nuevo Sitio**.
+   - Editar o eliminar sitios desde el menú de acciones.
+   - Personalizar la tabla con el botón de **columnas visibles**.
+
+:::tip[color=purple]
+Los filtros avanzados permiten gestionar sitios fácilmente en organizaciones con múltiples ubicaciones.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS** siguiendo arquitectura modular y componentes reutilizables.
+- Modal de registro con selects dinámicos y opción rápida para crear nuevas entidades relacionadas.
+- Filtros inteligentes para búsqueda instantánea.
+- Asociaciones visualizadas directamente en la tabla con conteo de inventarios vinculados.
+
+:::info[color=purple]
+Los sitios son clave para organizar físicamente el inventario. Asegura que cada sitio tenga asignada un área correcta.
+:::
+
+## Recomendaciones
+
+- Verifica que el sitio esté correctamente clasificado como bodega, ambiente u otro tipo.
+- No dupliques nombres para evitar confusión en reportes o formularios.
+- Si se desactiva un sitio, asegúrate de que no tenga inventario activo asociado.
+
+:::caution[color=purple]
+Eliminar un sitio puede afectar la trazabilidad del inventario. Asegúrate de transferir o gestionar adecuadamente sus inventarios antes de eliminarlo.
+:::

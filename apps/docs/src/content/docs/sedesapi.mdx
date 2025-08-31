@@ -1,0 +1,188 @@
+---
+title: Gestión de Sedes 
+description: Endpoints para la gestión de sedes, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todas las sedes
+
+Este endpoint se utiliza para obtener la lista completa de sedes registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sedes
+
+### Endpoint
+```bash
+GET http://localhost:3000/sedes
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Sede Principal",
+    "direccion": "Cra 45 #32-21"
+  },
+  {
+    "id": 2,
+    "nombre": "Sede Norte",
+    "direccion": "Av. Regional #10-50"
+  }
+]
+```
+---
+
+## Obtener un sede por ID
+
+Consulta los datos de una sede específica a partir de su  `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sedes/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/sedes/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Sede Principal",
+  "direccion": "Cra 45 #32-21"
+}
+
+```
+
+---
+
+## Crear nueva sede
+
+Este endpoint permite registrar un nueva sede en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/sedes
+
+### Endpoint
+```bash
+POST http://localhost:3000/sedes
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Sede Oriente",
+  "direccion": "Cl. 50 #20-40"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Sede Oriente",
+  "direccion": "Cl. 50 #20-40"
+}
+
+```
+---
+
+## Actualizar rol existente
+
+Permite modificar la información de una sede ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/sedes/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/sedes/2
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Sede Norte Actualizada",
+  "direccion": "Av. Regional #10-50"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Sede Norte Actualizada",
+  "direccion": "Av. Regional #10-50"
+}
+
+```
+
+---
+
+## Eliminar sede
+
+Elimina una sede del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/sedes/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/sedes/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Sede eliminada correctamente"
+}
+
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sedes/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/sedes/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 7,
+    "nombre": "Laura Gómez",
+    "email": "laura@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

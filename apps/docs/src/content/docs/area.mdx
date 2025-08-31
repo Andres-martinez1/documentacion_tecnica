@@ -1,0 +1,74 @@
+---
+title: Gestión de Áreas
+description: Vista para consultar y administrar las áreas disponibles.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Áreas** permite al usuario consultar, crear, editar y eliminar áreas disponibles. Incluye un sistema de búsqueda por nombre, un botón para alternar columnas visibles, y opciones de acciones rápidas por fila.
+
+## Objetivo
+
+Permitir la gestión eficiente de las áreas físicas o funcionales, facilitando su registro, visualización y edición dentro del sistema.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Áreas" icon="rows-3">
+    Presenta una tabla con los siguientes campos:
+    - ID
+    - Nombre
+    - Acciones
+
+    Incluye funcionalidades de búsqueda por nombre, paginación y acciones por fila.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite mostrar u ocultar columnas de la tabla: ID y Nombre. Esta opción mejora la personalización de la vista para distintos usuarios.
+  </Card>
+
+  <Card title="Modal: Nueva Área" icon="plus">
+    El botón **"Nueva Área"** abre un formulario emergente con el campo:
+    - Nombre (campo de texto obligatorio)
+
+    Incluye botones de **Cancelar** y **Crear**, con validación en el campo de nombre.
+  </Card>
+
+  <Card title="Modal: Editar Área" icon="pencil">
+    Opción accesible desde el menú de acciones de cada fila. Permite editar el nombre del área seleccionada.
+  </Card>
+
+  <Card title="Eliminar Área" icon="trash">
+    Acción disponible en el menú de opciones de la tabla. Muestra una alerta de confirmación antes de eliminar un área.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Formación → Gestión de Áreas**.
+2. Puede realizar:
+   - Búsqueda por nombre.
+   - Crear nuevas áreas usando el formulario emergente.
+   - Editar o eliminar áreas desde el menú de acciones por fila.
+   - Ajustar columnas visibles según su preferencia.
+
+:::tip
+La búsqueda por nombre se actualiza en tiempo real para facilitar la localización rápida de registros.
+:::
+
+## Consideraciones Técnicas
+
+- Desarrollado con **React**, **TailwindCSS** y componentes reutilizables.
+- Validación integrada para campos obligatorios.
+- Tabla responsiva y adaptada a diferentes resoluciones.
+- Componentes modales reutilizados para creación y edición.
+
+## Recomendaciones de Uso
+
+- Mantén una nomenclatura clara y consistente para los nombres de áreas.
+- Antes de eliminar un área, asegúrate de que no esté en uso por otras entidades.
+- Usa el botón de visibilidad de columnas para ocultar el campo ID si no es necesario.
+
+:::tip
+Usa nombres descriptivos como “Área de Formación Técnica” o “Área Administrativa” para mayor claridad.
+:::

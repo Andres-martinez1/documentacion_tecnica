@@ -1,0 +1,126 @@
+---
+title: Gestión de Roles
+description: Módulo para crear, visualizar y administrar los roles de usuario y sus permisos dentro de INNOVASOFT.
+---
+
+# Gestión de Roles
+
+El módulo **Gestión de Roles** permite administrar los niveles de acceso que los usuarios tienen dentro del sistema INNOVASOFT.
+
+Desde esta vista puedes:
+
+- Visualizar los roles existentes
+- Ver cuántos usuarios tienen asignado cada rol
+- Consultar la cantidad de permisos asociados
+- Crear nuevos roles
+- Eliminar roles que ya no se utilizan
+
+:::info
+Esta vista es de uso exclusivo para usuarios con permisos de tipo **Administrador**.
+:::
+
+---
+
+## Propósito del módulo
+
+Este módulo tiene como objetivo mantener un control ordenado y actualizado de los roles dentro del sistema.  
+Es clave para la **seguridad, segmentación y organización** de los accesos.
+
+Permite:
+
+- **Definir niveles jerárquicos** para usuarios (por ejemplo: Administrador, Instructor, Aprendiz)
+- **Asignar permisos personalizados** a cada rol
+- **Evitar accesos innecesarios** mediante una configuración clara de privilegios
+
+---
+
+## Tabla principal de roles
+
+La vista muestra una tabla con los siguientes campos:
+
+| Campo        | Descripción                                     |
+|--------------|-------------------------------------------------|
+| **ID**       | Identificador interno del rol                   |
+| **Rol**      | Nombre del rol (por ejemplo: Administrador)     |
+| **Usuarios** | Cantidad de usuarios que tienen este rol        |
+| **Permisos** | Número de permisos asignados                    |
+| **Acciones** | Botones para editar o eliminar el rol           |
+
+También incluye:
+
+- Buscador por nombre de rol
+- Selector de columnas visibles
+- Paginación configurable
+
+:::tip
+Puedes ordenar los roles por cantidad de usuarios o por número de permisos para identificar los más utilizados.
+:::
+
+---
+
+## Formulario de creación de rol
+
+Al hacer clic en **Nuevo Rol**, se despliega un formulario modal con los siguientes campos:
+
+- **Nombre del rol** (texto)
+- **Descripción opcional** (breve detalle del propósito del rol)
+- **Permisos asignables** (checklist dinámica)
+
+### Acciones disponibles
+
+- **Guardar**: Registra el nuevo rol y sus permisos
+- **Cancelar**: Cierra el formulario sin crear el rol
+
+:::note
+Los permisos disponibles se cargan dinámicamente desde el backend. Solo los administradores pueden modificar esta lista.
+:::
+
+---
+
+## Acciones por fila
+
+Cada rol listado ofrece acciones específicas:
+
+- **Editar rol**: Permite modificar el nombre o los permisos del rol
+- **Eliminar rol**: Quita el rol del sistema si no tiene usuarios asociados
+
+:::warning
+Un rol **no puede eliminarse** si tiene usuarios activos asignados.  
+Debes reasignarlos antes de proceder con la eliminación.
+:::
+
+---
+
+## Recomendaciones de uso
+
+- Usa nombres claros y representativos al crear nuevos roles (por ejemplo: "Coordinador de área", "Gestor de bodega")
+- Evita duplicar roles con funciones similares
+- Mantén actualizados los permisos asociados a cada rol
+- Elimina roles en desuso para evitar confusiones
+
+:::tip
+Puedes usar los roles como una herramienta de segmentación funcional para mantener el sistema organizado.
+:::
+
+---
+
+## Consideraciones técnicas
+
+- Los roles deben tener **nombres únicos**
+- Se deben validar campos obligatorios como el nombre del rol
+- Las asociaciones entre roles y permisos se manejan mediante relaciones en la base de datos
+- La eliminación debe validar si hay dependencias activas (usuarios vinculados)
+
+:::info
+Se recomienda registrar auditorías de cambios en roles para mantener trazabilidad en sistemas productivos.
+:::
+
+---
+
+## Comentario final
+
+El módulo de **Gestión de Roles** es esencial para una administración segura, flexible y escalable del sistema INNOVASOFT.
+
+Permite controlar con precisión qué acciones puede ejecutar cada tipo de usuario dentro de la plataforma.
+
+---

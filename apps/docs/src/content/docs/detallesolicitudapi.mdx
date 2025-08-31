@@ -1,0 +1,169 @@
+---
+title: Gestión de Detalles de Solicitud  
+description: Endpoints para la gestión de detalles de solicitud, incluyendo creación, actualización, obtención y eliminación.  
+---
+
+## Listar detalles de solicitud
+
+Este endpoint se utiliza para obtener la lista de todos los detalles de solicitud registrados en el sistema.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/detalle-solicitud
+
+### Endpoint
+```bash
+GET http://localhost:3000/detalle-solicitud
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "cantidad": 5,
+    "estado": "APROBADO",
+    "idProducto": { "id": 10 },
+    "idSolicitud": { "id": 3 }
+  },
+  {
+    "id": 2,
+    "cantidad": 2,
+    "estado": "PENDIENTE",
+    "idProducto": { "id": 12 },
+    "idSolicitud": { "id": 3 }
+  }
+]
+
+```
+
+---
+
+## Obtener un detalle de solicitud por ID
+
+Este endpoint permite obtener los datos de un detalle de solicitud específico usando su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/detalle-solicitud/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/detalle-solicitud/1
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "cantidad": 5,
+  "estado": "APROBADO",
+  "idProducto": { "id": 10 },
+  "idSolicitud": { "id": 3 }
+}
+
+```
+
+---
+
+## Crear detalle de solicitud
+
+Este endpoint permite registrar un nuevo detalle de solicitud enviando los datos necesarios en formato JSON.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/detalle-solicitud
+
+### Endpoint
+```bash
+POST http://localhost:3000/detalle-solicitud
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "cantidad": 3,
+  "estado": "PENDIENTE",
+  "idProducto": 15,
+  "idSolicitud": 4
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "cantidad": 3,
+  "estado": "PENDIENTE",
+  "idProducto": { "id": 15 },
+  "idSolicitud": { "id": 4 }
+}
+
+```
+
+---
+
+## Actualizar detalle de solicitud
+
+Este endpoint actualiza los datos de un detalle de solicitud existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/detalle-solicitud/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/detalle-solicitud/3
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "cantidad": 4,
+  "estado": "APROBADO",
+  "idProducto": 15,
+  "idSolicitud": 4
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "cantidad": 4,
+  "estado": "APROBADO",
+  "idProducto": { "id": 15 },
+  "idSolicitud": { "id": 4 }
+}
+
+```
+
+---
+
+## Eliminar detalle de solicitud
+
+Este endpoint elimina un detalle de solicitud del sistema usando su `:id`.
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/detalle-solicitud/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/detalle-solicitud/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Detalle de solicitud eliminado correctamente"
+}
+
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

@@ -1,0 +1,62 @@
+---
+title: Requisitos No Funcionales - Confiabilidad
+description: Documentación técnica de los requisitos no funcionales específicos de confiabilidad para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de confiabilidad definen las características que garantizan la disponibilidad, integridad, resiliencia y recuperación del sistema ante fallos o errores, asegurando su operación continua y segura.
+
+## Objetivo
+
+Asegurar que el sistema mantenga operaciones estables y confiables, con recuperación automática y protección integral de los datos, apoyado por mecanismos de respaldo y tolerancia a fallos.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                                           | Prioridad |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF11  | El sistema debe mantener una disponibilidad del 95% durante el horario laboral (8:00 AM - 6:00 PM).                                                     | Esencial  |
+| RNF12  | El sistema debe recuperarse automáticamente de errores menores y proporcionar mensajes informativos para errores que requieran intervención humana.  | Esencial  |
+| RNF13  | Garantizar la integridad y consistencia de los datos mediante validaciones, transacciones y restricciones apropiadas en PostgreSQL.                   | Esencial  |
+| RNF14  | Implementar respaldos automáticos diarios de la base de datos PostgreSQL con retención mínima de 30 días.                                              | Esencial  |
+| RNF15  | El sistema debe continuar funcionando parcialmente aunque fallen componentes no críticos (tolerancia a fallos).                                        | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Disponibilidad del Sistema" icon="clock">
+    - Monitorizar uptime activo para asegurar que el sistema esté disponible al menos un 95% dentro del horario laboral definido.
+  </Card>
+
+  <Card title="Recuperación ante Errores" icon="sync-alt">
+    - Implementar mecanismos automáticos para recuperación de fallos menores y gestión de errores con notificaciones y logs detallados para la intervención humana si es necesaria.
+  </Card>
+
+  <Card title="Integridad de Datos" icon="database">
+    - Utilizar transacciones ACID, validaciones rigurosas y restricciones en la base de datos PostgreSQL para prevenir pérdidas o inconsistencias de datos.
+  </Card>
+
+  <Card title="Respaldo Automático" icon="cloud-upload-alt">
+    - Configurar copias de seguridad diarias automáticas de la base de datos PostgreSQL. La retención debe ser de al menos 30 días para permitir restauraciones históricas.
+    - Considerar herramientas como pg_dump, pgBackRest o soluciones gestionadas para automatizar y asegurar la calidad de los respaldos.
+  </Card>
+
+  <Card title="Tolerancia a Fallos" icon="shield-alt">
+    - Diseñar el sistema para que las funciones críticas continúen operando aun cuando componentes secundarios fallen, reduciendo el impacto en el usuario final.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Implementar monitoreo continuo del sistema para detectar y responder a caídas o fallos.
+- Realizar pruebas periódicas de restauración de respaldos para verificar su integridad y eficacia.
+- Documentar y entrenar al equipo para la gestión adecuada de errores y fallos que requieran intervención manual.
+- Mantener actualizadas las políticas y herramientas de respaldo y recuperación.
+- Diseñar con arquitectura modular para facilitar la degradación controlada ante fallos de componentes no críticos.
+
+:::tip
+La confiabilidad es un pilar fundamental para la confianza de los usuarios y la estabilidad operativa, por lo que debe ser vigilada y mejorada continuamente.
+:::

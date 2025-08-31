@@ -1,0 +1,310 @@
+---
+title: Gestión de Permisos  
+description: Endpoints para la gestión de Permisos, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todos los Permisos
+
+Este endpoint se utiliza para obtener la lista completa de permisos registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "ruta": "/inventario",
+    "activo": true
+  }
+]
+
+
+```
+---
+
+## Obtener un permiso por ID
+
+Este endpoint permite obtener los detalles de un permiso específico usando su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos/1
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "ruta": "/inventario",
+  "activo": true
+}
+
+
+```
+
+---
+
+## Crear nuevo permiso
+
+Este endpoint permite registrar un nuevo permiso en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/permisos
+
+### Endpoint
+```bash
+POST http://localhost:3000/permisos
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "ruta": "/nuevo-modulo",
+  "activo": true
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 5,
+  "ruta": "/nuevo-modulo",
+  "activo": true
+}
+
+
+```
+---
+
+## Actualizar permiso existente
+
+Este endpoint permite modificar los datos de un permiso existente. Se debe proporcionar su `id`.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/permisos/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/municipios/3
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "activo": false
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "ruta": "/reportes",
+  "activo": false
+}
+
+
+```
+
+---
+
+## Eliminar municipio
+
+Este endpoint permite eliminar un municipio registrado usando su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/permisos/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/permisos/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Permiso eliminado correctamente"
+}
+
+
+```
+---
+
+## Actualizar permisos de forma masiva
+
+Este endpoint permite actualizar múltiples permisos en una sola solicitud.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/permisos/actualizar-masivo
+
+### Endpoint
+```bash
+PUT http://localhost:3000/permisos/actualizar-masivo
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "permisos": [
+    { "id": 1, "activo": true },
+    { "id": 2, "activo": false }
+  ]
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Permisos actualizados correctamente"
+}
+
+```
+
+---
+
+## Obtener permisos por ruta y rol
+
+Permite validar si un rol tiene acceso a una ruta específica. 
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos/por-ruta?ruta=/inventario&idRol=1
+
+
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos/por-ruta?ruta=/inventario&idRol=1
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Permisos para la ruta /inventario",
+  "data": {
+    "ruta": "/inventario",
+    "activo": true
+  }
+}
+
+```
+
+---
+
+## Obtener módulos por rol
+
+Retorna los módulos del sistema a los que un rol tiene acceso.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos/modulos/:idRol
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos/modulos/1
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Inventario"
+  },
+  {
+    "id": 2,
+    "nombre": "Solicitudes"
+  }
+]
+
+```
+---
+
+## Obtener permisos por rol
+
+Consulta todos los permisos asignados a un rol específico.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos/rol/:idRol
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos/rol/2
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Permisos del rol 2",
+  "data": [
+    {
+      "id": 1,
+      "ruta": "/inventario",
+      "activo": true
+    }
+  ]
+}
+
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/permisos/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/permisos/usuario/perfil
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Ana Ruiz",
+    "email": "ana@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

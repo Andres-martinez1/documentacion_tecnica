@@ -1,0 +1,151 @@
+---
+title: Gestión de Usuarios
+description: Módulo para la administración centralizada de perfiles de usuario dentro del sistema INNOVASOFT.
+
+---
+
+# Gestión de Usuarios
+
+La vista **Gestión de Usuarios** permite realizar operaciones CRUD (crear, leer, actualizar y eliminar) sobre los perfiles registrados en el sistema.  
+Está orientada principalmente a usuarios con rol de **Administrador**, responsables de gestionar los accesos, permisos y asignaciones institucionales.
+
+Permite asegurar una administración de accesos segura, estructurada y conforme al modelo organizativo de los centros de formación.
+
+---
+
+## Propósito de esta vista
+
+El objetivo del módulo es ofrecer una **interfaz centralizada y controlada** para:
+
+- Registrar nuevos usuarios con información personal, académica y rol institucional.
+- Consultar y filtrar la lista de usuarios registrados en tiempo real.
+- Editar perfiles existentes manteniendo actualizada la información.
+- Eliminar usuarios obsoletos o inactivos de forma segura y validada.
+
+:::info
+La vista contribuye a mantener el sistema con usuarios correctamente asignados y con permisos alineados a sus funciones reales.
+:::
+
+---
+
+## Estructura de la tabla principal
+
+La interfaz muestra una tabla de datos estructurada con las siguientes columnas:
+
+| Campo               | Descripción                                                         |
+|---------------------|---------------------------------------------------------------------|
+| **ID**              | Identificador interno del usuario                                   |
+| **Nombre completo** | Nombre y apellido                                                   |
+| **Cédula**          | Documento oficial de identidad                                      |
+| **Correo electrónico** | Canal institucional de contacto                                |
+| **Teléfono**        | Número de contacto personal o institucional                         |
+| **Área**            | Departamento, laboratorio o sección asignada                        |
+| **Ficha de formación** | Programa académico asociado al usuario (opcional)              |
+| **Rol**             | Nivel de acceso (Administrador, Instructor, etc.)                   |
+| **Acciones**        | Botones para editar o eliminar registros                            |
+
+Incluye funciones como:
+
+- Búsqueda por nombre, cédula o correo
+- Control de filas por página
+- Selector de columnas visibles
+
+:::tip
+Asegúrate de mantener visibles al menos los campos clave: Nombre, Correo, Rol y Área.
+:::
+
+---
+
+## Formulario de registro y edición
+
+El botón **Nuevo Usuario** despliega un formulario modal con campos dinámicos:
+
+- Nombre
+- Apellido
+- Cédula
+- Correo electrónico
+- Teléfono
+- Contraseña
+- Área *(Selector dinámico)*
+- Ficha de formación *(opcional, selector dinámico)*
+- Rol *(Selector dinámico)*
+
+## Acciones disponibles:
+
+- **Crear**: Registra un nuevo usuario
+- **Cancelar**: Cierra el formulario sin realizar cambios
+- **Guardar cambios** (en edición): Actualiza datos existentes
+
+:::note
+Los selectores permiten agregar nuevas áreas, fichas o roles si no existen previamente.
+:::
+
+---
+
+## Función del usuario administrador
+
+Como usuario con rol **Administrador**, podrás:
+
+- Gestionar accesos institucionales al sistema INNOVASOFT
+- Asignar roles y áreas según jerarquía
+- Crear nuevos registros
+- Modificar información personal y académica
+- Eliminar usuarios previa validación
+
+:::warning
+Evita asignar roles de administrador sin justificación funcional.  
+La sobreasignación de permisos puede generar brechas de seguridad.
+:::
+
+---
+
+## Acciones por fila
+
+Cada fila de la tabla presenta un menú contextual con dos funciones:
+
+1. **Editar**  
+   Abre el formulario con los datos cargados del usuario seleccionado.
+
+2. **Eliminar**  
+   Elimina el usuario (de forma lógica o física según backend).
+
+:::tip
+Las eliminaciones deben confirmarse mediante modal para prevenir errores.
+:::
+
+---
+
+## Recomendaciones operativas
+
+- Verifica que el usuario no exista antes de registrarlo.
+- Asigna áreas y roles cuidadosamente según perfil del usuario.
+- No elimines usuarios vinculados a registros históricos sin autorización.
+- Mantén actualizados los contactos institucionales.
+
+:::note
+El mantenimiento periódico del módulo garantiza precisión y confiabilidad en los permisos del sistema.
+:::
+
+---
+
+## Consideraciones técnicas
+
+- **Validaciones**: La cédula y el correo deben ser únicos. Todos los campos requeridos deben tener formato correcto.
+- **Seguridad**: La contraseña debe cifrarse antes de enviarse al backend.
+- **Selectores**: Las áreas, fichas y roles se cargan desde endpoints seguros.
+- **Rendimiento**: La tabla debe estar paginada y soportar filtros por servidor (no solo en frontend).
+
+:::info
+El módulo debe mantener un bajo tiempo de carga, incluso con cientos de usuarios activos.
+:::
+
+---
+
+## Comentario final
+
+El módulo de **Gestión de Usuarios** es esencial para mantener la estructura operativa de INNOVASOFT bajo control.  
+Facilita la administración responsable de accesos y garantiza que cada usuario tenga el rol y datos correctos.
+
+Este componente es parte fundamental de la gobernanza técnica del sistema.
+
+---

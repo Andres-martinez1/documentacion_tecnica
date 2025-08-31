@@ -1,0 +1,110 @@
+---
+title: Módulo de Formación (Centros, Titulados, Fichas, Áreas)
+description: Documentación técnica para la gestión de centros, titulados, fichas y áreas dentro del sistema de formación.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+El módulo de formación permite administrar toda la información relacionada con los centros de formación, titulados, fichas de formación y áreas asociadas, garantizando el registro, actualización, búsqueda, listado y eliminación de cada entidad.
+
+## Objetivo
+
+Facilitar el control y gestión integral de los elementos formativos, su organización y asociación con centros y áreas específicas, para optimizar los procesos académicos y administrativos.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Gestión de Centros de Formación" icon="building-columns">
+    Funcionalidades para:
+    - Registrar nuevos centros de formación.
+    - Actualizar información de centros existentes.
+    - Buscar centros por nombre, ubicación o municipio.
+    - Listar todos los centros registrados.
+    - Eliminar centros del sistema.
+  </Card>
+
+  <Card title="Gestión de Titulados" icon="user-graduate">
+    Funcionalidades para:
+    - Registrar titulados en el sistema.
+    - Actualizar datos de titulados existentes.
+    - Buscar titulados por nombre o número de documento.
+    - Listar todos los titulados registrados.
+    - Eliminar titulados del sistema.
+  </Card>
+
+  <Card title="Gestión de Fichas de Formación" icon="folder-open">
+    Funcionalidades para:
+    - Registrar nuevas fichas de formación.
+    - Actualizar información de fichas existentes.
+    - Buscar fichas por número o programa.
+    - Listar todas las fichas registradas.
+    - Eliminar fichas del sistema.
+  </Card>
+
+  <Card title="Gestión de Áreas" icon="layer-group">
+    Funcionalidades para:
+    - Registrar áreas dentro de un centro de formación.
+    - Actualizar información de áreas.
+    - Buscar áreas por nombre.
+    - Listar todas las áreas registradas.
+    - Eliminar áreas del sistema.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede al módulo de formación desde el menú principal.
+2. Puede:
+   - Crear, modificar o eliminar centros de formación.
+   - Registrar, actualizar, buscar y eliminar titulados.
+   - Gestionar fichas de formación relacionadas con los programas académicos.
+   - Administrar áreas asociadas a los centros de formación.
+   - Realizar búsquedas usando filtros específicos para cada entidad.
+   - Consultar listados completos y paginados que faciliten la navegación y el control.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                                    | Prioridad  |
+|--------|--------------------------------------------------------------------------------|------------|
+| RF88   | Registrar un nuevo centro de formación.                                       | Esencial   |
+| RF89   | Actualizar información de un centro de formación.                            | Esencial   |
+| RF90   | Buscar un centro de formación por nombre, ubicación o municipio.              | Esencial   |
+| RF91   | Listar todos los centros de formación registrados.                           | Esencial   |
+| RF92   | Eliminar un centro de formación del sistema.                                | Esencial   |
+| RF93   | Registrar un titulado en el sistema.                                         | Esencial   |
+| RF94   | Actualizar información de un titulado.                                       | Esencial   |
+| RF95   | Eliminar un titulado del sistema.                                            | Esencial   |
+| RF96   | Buscar un titulado por nombre o número de documento.                         | Esencial   |
+| RF97   | Listar todos los titulados registrados.                                      | Esencial   |
+| RF98   | Registrar una nueva ficha de formación.                                      | Esencial   |
+| RF99   | Actualizar información de una ficha de formación.                            | Esencial   |
+| RF100  | Eliminar una ficha de formación del sistema.                                | Esencial   |
+| RF101  | Buscar una ficha por número o programa.                                      | Esencial   |
+| RF102  | Listar todas las fichas de formación registradas.                           | Esencial   |
+| RF103  | Registrar un área dentro de un centro de formación.                         | Esencial   |
+| RF104  | Eliminar un área del sistema.                                                | Esencial   |
+| RF105  | Actualizar información de un área.                                           | Esencial   |
+| RF106  | Buscar un área por nombre.                                                   | Esencial   |
+| RF107  | Listar todas las áreas registradas.                                          | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.7** y los componentes **Starlight** para visualización clara y ordenada.
+- Iconografía representativa para cada grupo funcional para facilitar el reconocimiento visual.
+- Validación estricta de datos en formularios para asegurar calidad y consistencia.
+- Búsquedas dinámicas que soportan múltiples filtros y paginación para mejor experiencia de usuario.
+- Estructura modular para mantenimiento y posibles futuras ampliaciones.
+
+## Recomendaciones de Uso
+
+- Mantener actualizados los datos de centros, titulados, fichas y áreas para garantizar la coherencia de la información.
+- Revisar los permisos de usuario para acceso y modificaciones, asegurando seguridad.
+- Utilizar las búsquedas y filtros para una gestión ágil y exitosa.
+- Confirmar antes de eliminar registros para evitar pérdida accidental de información clave.
+
+:::tip
+Garantiza mostrar siempre una lista clara y ordenada, priorizando la usabilidad y el acceso rápido a los datos importantes.
+:::

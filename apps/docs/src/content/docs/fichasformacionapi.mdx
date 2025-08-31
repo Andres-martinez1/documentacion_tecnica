@@ -1,0 +1,185 @@
+---
+title: Gestión de Fichas de Formación  
+description: Endpoints para la gestión de fichas de formación, incluyendo creación, actualización, obtención y eliminación.  
+---
+
+## Listar fichas de formación
+
+Este endpoint se utiliza para obtener la lista de todas las fichas de formación registradas en el sistema.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/fichas-formacion
+
+### Endpoint
+```bash
+GET http://localhost:3000/fichas-formacion
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "numeroFicha": "2558445",
+    "programa": "Tecnología en Análisis y Desarrollo de Sistemas de Información",
+    "jornada": "Mañana",
+    "fechaInicio": "2024-01-15",
+    "fechaFin": "2025-12-15"
+  },
+  {
+    "id": 2,
+    "numeroFicha": "2558446",
+    "programa": "Gestión Administrativa",
+    "jornada": "Tarde",
+    "fechaInicio": "2024-02-01",
+    "fechaFin": "2025-12-01"
+  }
+]
+
+
+```
+
+---
+
+## Obtener una ficha  por ID
+
+Este endpoint permite obtener una ficha específica usando su`id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/fichas-formacion/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/fichas-formacion/1
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "numeroFicha": "2558445",
+  "programa": "Tecnología en Análisis y Desarrollo de Sistemas de Información",
+  "jornada": "Mañana",
+  "fechaInicio": "2024-01-15",
+  "fechaFin": "2025-12-15"
+}
+
+
+```
+
+---
+
+## Crear ficha de formación
+
+Este endpoint permite registrar una nueva ficha de formación. El usuario autenticado puede quedar registrado si se desea.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/fichas-formacion
+
+### Endpoint
+```bash
+POST POST http://localhost:3000/fichas-formacion
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "numeroFicha": "2560000",
+  "programa": "Contabilidad y Finanzas",
+  "jornada": "Noche",
+  "fechaInicio": "2024-09-01",
+  "fechaFin": "2026-05-30"
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "numeroFicha": "2560000",
+  "programa": "Contabilidad y Finanzas",
+  "jornada": "Noche",
+  "fechaInicio": "2024-09-01",
+  "fechaFin": "2026-05-30"
+}
+
+
+```
+
+---
+
+## Actualizar ficha de formación
+
+Este endpoint permite modificar los datos de una ficha existente. Debes proporcionar el ID de la ficha y los nuevos datos.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/fichas-formacion/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/fichas-formacion/3
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "programa": "Contabilidad y Auditoría",
+  "jornada": "Mañana"
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "numeroFicha": "2560000",
+  "programa": "Contabilidad y Auditoría",
+  "jornada": "Mañana",
+  "fechaInicio": "2024-09-01",
+  "fechaFin": "2026-05-30"
+}
+
+
+```
+
+---
+
+## Eliminar ficha de formación
+
+Este endpoint permite eliminar una ficha del sistema usando su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/fichas-formacion/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/fichas-formacion/3
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Ficha de formación eliminada correctamente"
+}
+
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

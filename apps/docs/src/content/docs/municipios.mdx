@@ -1,0 +1,78 @@
+---
+title: Municipios
+description: Vista para gestionar los municipios asociados a los centros de formación.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Municipios** permite crear, consultar, editar y eliminar municipios, además de asociarlos con centros de formación.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Municipios" icon="rows-3">
+    Muestra la lista de municipios registrados. Columnas visibles:
+    - ID
+    - Nombre del Municipio
+    - Departamento
+    - Número de Centros Asociados
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por **Nombre** o **Departamento** para facilitar la localización de registros específicos.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Nombre, Departamento y Centros. Esto ayuda a adaptar la tabla a diferentes necesidades de visualización.
+  </Card>
+
+  <Card title="Formulario: Nuevo Municipio" icon="plus">
+    Se abre un modal o sección lateral para registrar un nuevo municipio. Contiene:
+    - Campo de texto para el **Nombre del Municipio**
+    - Campo de texto o select para el **Departamento**
+    - Botones **Cancelar** y **Registrar Municipio**
+
+    El diseño del formulario mantiene la coherencia con el resto del sistema para una experiencia fluida.
+  </Card>
+
+  <Card title="Editar Municipio" icon="pencil">
+    Permite modificar el nombre o departamento del municipio mediante un modal o formulario lateral accesible desde el menú de acciones.
+  </Card>
+
+  <Card title="Eliminar Municipio" icon="trash">
+    Opción de eliminar un municipio con confirmación previa. Esto remueve el registro y sus asociaciones.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. La tabla inicial muestra todos los municipios con sus departamentos y número de centros asociados.
+2. El usuario puede:
+   - Buscar municipios por nombre o departamento.
+   - Crear un nuevo municipio desde el botón **Nuevo Municipio**.
+   - Editar o eliminar desde el menú de acciones.
+   - Personalizar la tabla con el botón de **columnas visibles**.
+
+:::tip[color=purple]
+El filtro de búsqueda ayuda a gestionar municipios eficientemente en sistemas con grandes cantidades de datos.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS** siguiendo diseño modular y reutilizable.
+- Filtros en vivo para búsqueda por campos clave.
+- Asociación de municipios con centros visualizada directamente en la tabla.
+- Confirmación obligatoria al eliminar para prevenir errores.
+
+:::info[color=purple]
+Mantener actualizada esta vista es esencial para la organización territorial de los centros de formación.
+:::
+
+## Recomendaciones
+
+- Evita duplicar municipios con el mismo nombre en un mismo departamento.
+- Asocia correctamente los municipios a sus centros desde otras vistas si aplica.
+- Usa nombres oficiales para mantener la estandarización en los registros.
+
+:::caution[color=purple]
+Eliminar un municipio puede afectar vistas dependientes como centros o áreas. Asegúrate de revisar sus relaciones antes de confirmar la eliminación.
+:::

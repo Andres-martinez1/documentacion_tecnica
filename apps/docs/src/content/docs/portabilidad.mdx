@@ -1,0 +1,53 @@
+---
+title: Requisitos No Funcionales - Portabilidad
+description: Documentación técnica de los requisitos no funcionales específicos de portabilidad para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de portabilidad definen la capacidad del sistema para funcionar y adaptarse a diferentes entornos, plataformas y tecnologías, asegurando su flexibilidad y facilidad de migración.
+
+## Objetivo
+
+Garantizar que el sistema se ejecute correctamente en múltiples navegadores modernos y sistemas operativos, utilizando tecnologías estándar y gestores fiables para asegurar la compatibilidad y escalabilidad.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                         | Prioridad |
+|--------|---------------------------------------------------------------------------------------------------|-----------|
+| RNF26  | El sistema debe funcionar correctamente en navegadores modernos: Chrome 90+, Firefox 88+, Safari 14+ y Edge 90+. | Esencial  |
+| RNF27  | El backend debe poder ejecutarse sin modificaciones adicionales en sistemas operativos Windows, Linux y macOS.      | Esencial  |
+| RNF28  | Utilizar PostgreSQL como sistema gestor de base de datos para garantizar confiabilidad, rendimiento y escalabilidad.   | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Compatibilidad de Navegadores" icon="globe">
+    - Asegurar que la interfaz web sea probada y optimizada para los navegadores modernos mencionados, incluyendo soporte para estándares actuales de HTML5, CSS3 y JavaScript ES6+.
+  </Card>
+
+  <Card title="Independencia del Sistema Operativo" icon="server">
+    - Desarrollar el backend usando tecnologías y entornos que garanticen su ejecución estable en Windows, Linux y macOS sin configuraciones o cambios adicionales.
+    - Utilizar contenedores (por ejemplo, Docker) o entornos virtualizados puede ser una opción para facilitar la portabilidad operacional.
+  </Card>
+
+  <Card title="Uso de PostgreSQL" icon="database">
+    - Implementar PostgreSQL como base de datos principal para asegurar un sistema robusto, escalable y ampliamente compatible con diversas plataformas.
+    - Aprovechar características nativas de PostgreSQL para optimización, seguridad y respaldo.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Realizar pruebas de compatibilidad cruzada en diferentes navegadores y sistemas operativos para detectar y corregir posibles fallos y discrepancias.
+- Utilizar herramientas automatizadas para validación de compatibilidad y performance en navegadores.
+- Mantener el backend en entornos de desarrollo controlados que simulen los sistemas donde se desplegará para evitar sorpresas en producción.
+- Configurar PostgreSQL con adecuadas políticas de respaldo, ajuste de configuración y monitoreo para aprovechar su estabilidad y eficiencia.
+- Documentar las configuraciones mínimas requeridas y procedimientos para la instalación y despliegue en cada entorno soportado.
+
+:::tip
+La portabilidad aumenta la vida útil del sistema y facilita su adopción en distintos entornos, maximizando la inversión tecnológica.
+:::

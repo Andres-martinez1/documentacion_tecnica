@@ -1,0 +1,81 @@
+---
+title: Gestión de Fichas de Formación
+description: Vista para consultar y administrar las fichas académicas.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Fichas de Formación** permite al usuario consultar, crear, editar y eliminar fichas académicas. Además, incluye opciones para buscar por nombre, titulado o responsable, y personalizar las columnas visibles.
+
+## Objetivo
+
+Facilitar el manejo eficiente de las fichas académicas asociadas a los programas titulados, permitiendo su registro, modificación, visualización y eliminación.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Fichas Académicas" icon="rows-3">
+    Presenta una tabla con los siguientes campos:
+    - ID
+    - Nombre
+    - Titulado
+    - Responsable
+    - # Usuarios
+    - # Entregas
+    - Acciones
+
+    Incluye paginación, ordenamiento y búsqueda por nombre, titulado o responsable.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite al usuario mostrar u ocultar columnas específicas: ID, Nombre, Titulado, Responsable, # Usuarios, # Entregas. Esto permite personalizar la visualización según las necesidades.
+  </Card>
+
+  <Card title="Modal: Nueva Ficha" icon="plus">
+    El botón "Nueva Ficha" abre un formulario emergente con los campos:
+    - Nombre (texto)
+    - Titulado (select con botón [+] para agregar nuevo titulado desde el mismo formulario)
+    - Responsable (select con botón [+] para agregar nuevo responsable desde el mismo formulario)
+
+    El formulario incluye botones de **Cancelar** y **Crear**.
+  </Card>
+
+  <Card title="Modal: Editar Ficha" icon="pencil">
+    Desde el menú de acciones por fila, permite modificar los campos de una ficha ya registrada. Se puede actualizar el nombre, el titulado o el responsable.
+  </Card>
+
+  <Card title="Eliminar Ficha" icon="trash">
+    Opción para eliminar una ficha de formación. Muestra un cuadro de confirmación antes de proceder con la acción.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Formación → Gestión de Fichas de Formación**.
+2. Puede:
+   - Buscar fichas por nombre, titulado o responsable.
+   - Crear una nueva ficha mediante el formulario emergente.
+   - Editar o eliminar una ficha desde el menú de acciones.
+   - Personalizar qué columnas desea ver en la tabla.
+
+:::tip
+Los selectores de Titulado y Responsable permiten agregar nuevas opciones al instante usando el botón [+] junto al campo.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React**, **TailwindCSS** y componentes reutilizables.
+- La tabla es responsiva y soporta búsqueda en tiempo real por múltiples campos.
+- Los formularios validan campos obligatorios antes de enviar la información.
+- Cada fila de la tabla incluye un menú contextual con acciones de editar y eliminar.
+
+## Recomendaciones de Uso
+
+- Verifica que el titulado y responsable existan antes de registrar una nueva ficha.
+- Usa el botón [+] para agregar nuevos titulados o responsables de forma rápida.
+- Ajusta las columnas visibles según lo que necesites consultar con mayor frecuencia.
+- Revisa el número de usuarios y entregas asociados a una ficha antes de eliminarla.
+
+:::tip
+Mantén visibles las columnas de "Titulado" y "Responsable" para mayor claridad al administrar múltiples fichas.
+:::

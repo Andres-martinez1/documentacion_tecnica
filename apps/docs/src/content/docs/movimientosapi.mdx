@@ -1,0 +1,220 @@
+---
+title: Gestión de Movimientos  
+description: Endpoints para la gestión de movimientos de productos en el inventario, incluyendo ingresos, salidas y consultas por ID.  
+---
+
+## Listar todos los movimientos
+
+Este endpoint se utiliza para obtener la lista completa de movimientos registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/movimientos
+
+### Endpoint
+```bash
+GET http://localhost:3000/movimientos
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "tipoMovimiento": "Ingreso",
+    "cantidad": 20,
+    "fechaMovimiento": "2025-07-20",
+    "idEntrega": {
+      "id": 2,
+      "observaciones": "Entrega parcial"
+    },
+    "idProductoInventario": {
+      "idProductoInventario": 5,
+      "nombre": "Laptop HP"
+    }
+  }
+]
+
+
+```
+---
+
+## Obtener un movimiento por ID
+
+Este endpoint permite obtener los detalles de un movimiento específico usando su`id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/movimientos/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/movimientos/1
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "tipoMovimiento": "Salida",
+  "cantidad": 5,
+  "fechaMovimiento": "2025-07-22",
+  "idEntrega": {
+    "id": 1,
+    "observaciones": "Salida a mantenimiento"
+  },
+  "idProductoInventario": {
+    "idProductoInventario": 3,
+    "nombre": "Monitor LG"
+  }
+}
+
+
+
+```
+
+---
+
+## Crear nuevo movimiento
+
+Este endpoint permite registrar un nuevo movimiento (ingreso o salida) en el sistema
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/movimientos
+
+### Endpoint
+```bash
+POST http://localhost:3000/movimientos
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "tipoMovimiento": "Ingreso",
+  "cantidad": 10,
+  "fechaMovimiento": "2025-07-26",
+  "idEntrega": 2,
+  "idProductoInventario": 5
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "tipoMovimiento": "Ingreso",
+  "cantidad": 10,
+  "fechaMovimiento": "2025-07-26",
+  "idEntrega": {
+    "id": 2
+  },
+  "idProductoInventario": {
+    "idProductoInventario": 5
+  }
+}
+
+
+```
+---
+
+## Actualizar movimiento existente
+
+Este endpoint permite modificar los datos de un movimiento existente. Se debe proporcionar su`id`.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/movimientos/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/movimientos/3
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "tipoMovimiento": "Salida",
+  "cantidad": 7,
+  "fechaMovimiento": "2025-07-27"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "tipoMovimiento": "Salida",
+  "cantidad": 7,
+  "fechaMovimiento": "2025-07-27"
+}
+
+
+```
+
+---
+
+## Eliminar movimiento
+
+Este endpoint permite eliminar un movimiento registrado usando su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/movimientos/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/movimientos/3
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Movimiento eliminado correctamente"
+}
+
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Ana Ruiz",
+    "email": "ana@sena.edu.co"
+  }
+}
+
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

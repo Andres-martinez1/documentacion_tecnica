@@ -1,0 +1,84 @@
+---
+title: Gestión de Inventario
+description: Vista para consultar y administrar stock de productos por sitio.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Inventario** permite al usuario consultar, registrar, editar y eliminar el stock de productos asociados a sitios específicos.
+
+## Objetivo
+
+Brindar una interfaz intuitiva para visualizar y gestionar el inventario del sistema, optimizando la trazabilidad y el control de existencias.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Inventario" icon="rows-3">
+    Muestra el listado de inventario existente, incluyendo columnas como:
+    
+    - ID del registro  
+    - Nombre del producto  
+    - Sitio de almacenamiento  
+    - Cantidad en stock  
+    
+    Incorpora búsqueda por nombre o sitio y permite paginación ajustable por filas.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Botón flotante que permite activar o desactivar las columnas visibles (ID, Producto, Sitio, Stock), personalizando la tabla según necesidad.
+  </Card>
+
+  <Card title=" Modal: Nuevo Inventario" icon="plus">
+    Se activa con el botón **"Nuevo Inventario"**. Despliega un formulario emergente con:
+
+    - Campo para ingresar la cantidad de stock.  
+    - Select de **Producto** (con botón [+] para registrar uno nuevo desde un mini-formulario rápido).  
+    - Select de **Sitio** (con botón [+] para registrar un nuevo sitio de manera inmediata).  
+
+    Incluye controles de **Cancelar** y **Crear** registro.
+  </Card>
+
+  <Card title="Modal: Editar Inventario" icon="pencil">
+    Disponible desde el menú de acciones por fila. Permite modificar la cantidad de stock, el producto y el sitio asociados al registro.
+  </Card>
+
+  <Card title="Eliminar Inventario" icon="trash">
+    Accesible desde el menú de acciones por fila. Muestra una confirmación previa antes de eliminar definitivamente el registro de inventario.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde el módulo **Productos → Inventario**.
+2. Visualiza el inventario existente con opción de búsqueda por nombre de producto o sitio.
+3. Puede:
+   - Registrar un nuevo inventario.
+   - Editar un registro existente.
+   - Eliminar registros no válidos.
+   - Personalizar columnas visibles.
+4. Desde los campos “Producto” y “Sitio” en el formulario, puede registrar rápidamente nuevas entradas usando el botón **[+]**.
+
+:::tip[color=purple]
+El botón **[+]** al lado de cada selector (producto/sitio) permite agregar nuevas entradas directamente desde el formulario sin abandonar la vista.
+:::
+
+## Consideraciones Técnicas
+
+- Construida en **React**, utilizando **TailwindCSS** y componentes personalizados para formularios y tablas.
+- Comunicación con el backend a través de **API RESTful**.
+- Cada inventario debe tener obligatoriamente un producto y un sitio asociados.
+- La tabla se actualiza automáticamente al crear, editar o eliminar un inventario.
+- Los formularios rápidos de creación de producto/sitio activan un modal embebido con campos mínimos y validación inmediata.
+
+:::info[color=purple]
+Esta vista está optimizada para flujos de alta rotación de productos, ideal para entornos con múltiples almacenes o puntos de entrega.
+:::
+
+## Recomendaciones de Uso
+
+- Mantén actualizado el catálogo de productos y sitios para evitar errores al registrar inventario.
+- Evita registros duplicados combinando criterios únicos por producto y sitio.
+- Verifica el stock disponible antes de aplicar movimientos en otros módulos como **Solicitudes** o **Transferencias**.
+- Usa filtros y personalización de columnas para mejorar el enfoque en tareas específicas.
+

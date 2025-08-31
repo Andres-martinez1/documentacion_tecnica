@@ -1,0 +1,79 @@
+---
+title: Módulo de Reportes (Productos, Usuarios)
+description: Documentación técnica para el módulo de reportes sobre productos y usuarios, con funcionalidades de previsualización y exportación.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+El módulo de reportes facilita la generación, previsualización y exportación de informes clave relacionados con productos y usuarios. Permite una visualización previa dentro de la aplicación que mantiene el diseño original antes de exportar el reporte en formato PDF, incorporando datos relevantes como fecha de generación y branding.
+
+## Objetivo
+
+Proveer herramientas para la creación de reportes confiables, estandarizados y visualmente consistentes que apoyen la toma de decisiones y la trazabilidad operativa.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Previsualización de Reportes" icon="eye">
+    - Permite al usuario ver el reporte completo en una ventana modal manteniendo el diseño final antes de exportar.
+  </Card>
+
+  <Card title="Exportación a PDF" icon="file-pdf">
+    - Exporta los reportes con el logo, título, fecha de generación automática y tabla de datos correspondiente.
+  </Card>
+
+  <Card title="Reportes de Productos" icon="box">
+    - Lista de productos agrupados por sitio asignado.
+    - Productos con fecha de vencimiento superada.
+    - Productos con fecha de vencimiento próxima.
+  </Card>
+
+  <Card title="Reportes de Usuarios" icon="users">
+    - Usuarios agrupados por tipo de rol.
+    - Usuarios que más han realizado solicitudes de productos.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede al módulo de reportes desde el menú principal.
+2. Selecciona el tipo de reporte a generar (productos o usuarios).
+3. Visualiza la previsualización del reporte en una ventana modal que reproduce el diseño final.
+4. Exporta el reporte en PDF, que incluye el logo institucional, título, tabla de datos y fecha de generación actualizada.
+5. Puede usar filtros para segmentar la información según necesidades específicas.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                                                                    | Prioridad  |
+|--------|----------------------------------------------------------------------------------------------------------------|------------|
+| RF60   | Permitir al usuario previsualizar cada reporte en una ventana modal antes de su exportación, manteniendo el diseño. | Esencial   |
+| RF61   | Permitir exportar cada reporte en formato PDF que incluya logo, título, fecha de generación y tabla de datos.   | Esencial   |
+| RF62   | Mostrar en cada reporte la fecha de generación automática actualizada.                                         | Esencial   |
+| RF63   | Generar un reporte con la lista de productos agrupados por su sitio asignado.                                  | Esencial   |
+| RF64   | Generar un reporte con todos los productos cuya fecha de vencimiento ya haya sido superada.                    | Esencial   |
+| RF65   | Generar un reporte con los productos cuya fecha de vencimiento esté próxima.                                   | Esencial   |
+| RF66   | Generar un reporte que agrupe los usuarios registrados por tipo de rol.                                        | Esencial   |
+| RF67   | Generar un reporte con los usuarios que más han realizado solicitudes de productos.                            | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.5** y componentes Starlight para una presentación clara y visual.
+- La previsualización usa modales que replican el diseño exacto del reporte para garantizar consistencia.
+- Exportación PDF generada integrando logo y metadatos (fecha, título) usando bibliotecas compatibles (por ejemplo, jsPDF o Puppeteer).
+- Los reportes se generan basado en datos obtenidos mediante consultas parametrizadas al backend.
+- Soporte para filtros y agrupaciones para facilitar reportes personalizados.
+- Diseño responsivo, accesible y optimizado para impresión/exportación.
+
+## Recomendaciones de Uso
+
+- Actualizar la fuente de datos antes de generar reportes para mostrar información precisa y fresca.
+- Verificar la previsualización antes de exportar para asegurar la correcta inclusión de todos los datos.
+- Utilizar filtros para enfocarse en productos o usuarios específicos según el análisis.
+- Mantener actualizados logos y metadatos para la correcta identidad en los reportes exportados.
+
+:::tip
+La consistencia visual entre previsualización y reporte exportado es clave para evitar confusiones y mejorar la usabilidad.
+:::

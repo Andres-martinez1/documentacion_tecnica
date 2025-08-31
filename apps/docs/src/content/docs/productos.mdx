@@ -1,0 +1,46 @@
+---
+title: Gestión de Productos
+description: Vista para consultar, crear, editar y eliminar productos del sistema de inventario.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Productos** permite al usuario consultar todos los productos registrados, así como gestionar nuevas entradas, modificaciones y eliminaciones.
+
+## Objetivo
+
+Proporcionar una interfaz eficiente para administrar el inventario de productos del sistema.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Productos" icon="rows-3">
+    Visualiza todos los productos disponibles con columnas como ID, Nombre, Descripción, Categoría, Stock y Fecha de vencimiento. Incorpora un campo de búsqueda por nombre, descripción o categoría.
+  </Card>
+  <Card title="Modal: Crear Producto" icon="plus">
+    Se accede al hacer clic en el botón "Nuevo Producto". Incluye campos como nombre, descripción, fecha de vencimiento y categoría, además de botones para cancelar o crear.
+  </Card>
+  <Card title="Modal: Editar Producto" icon="pencil">
+    Accesible desde el botón de acciones. Permite modificar cualquiera de los campos del producto y guardar los cambios.
+  </Card>
+  <Card title="Eliminar Producto" icon="trash">
+    Desde el mismo botón de acciones. Muestra un mensaje de confirmación y elimina el producto mediante una petición DELETE.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede a la vista de productos.
+2. Puede:
+   - Buscar productos específicos.
+   - Crear un nuevo producto.
+   - Editar un producto existente.
+   - Eliminar un producto.
+3. Después de cualquier acción, la tabla se actualiza automáticamente para reflejar los cambios.
+
+## Consideraciones Técnicas
+
+- Se utiliza una API REST para las operaciones CRUD.
+- La vista está construida en React con Hero UI y TailwindCSS.
+- Los productos tienen una relación con la tabla de categorías.
+- Se pueden añadir nuevas categorías desde el mismo formulario.

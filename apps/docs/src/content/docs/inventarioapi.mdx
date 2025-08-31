@@ -1,0 +1,256 @@
+---
+title: Gestión de Inventario  
+description: Endpoints para la gestión del inventario, incluyendo creación, actualización, obtención, eliminación y movimiento de stock.  
+---
+
+## Listar productos del inventario
+
+Este endpoint se utiliza para obtener la lista completa de productos registrados en el inventario.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Laptop Dell",
+    "descripcion": "Portátil empresarial",
+    "cantidad": 10,
+    "estado": "Disponible"
+  },
+  {
+    "id": 2,
+    "nombre": "Monitor HP",
+    "descripcion": "Monitor 24 pulgadas",
+    "cantidad": 5,
+    "estado": "Disponible"
+  }
+]
+
+
+
+```
+
+---
+
+## Obtener producto por ID
+
+Este endpoint permite obtener un producto del inventario usando su`id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario/1
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Laptop Dell",
+  "descripcion": "Portátil empresarial",
+  "cantidad": 10,
+  "estado": "Disponible"
+}
+
+
+
+```
+
+---
+
+## Crear nuevo producto
+Este endpoint permite registrar un nuevo producto en el inventario.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/inventario
+
+### Endpoint
+```bash
+POST http://localhost:3000/inventario
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Mouse Logitech",
+  "descripcion": "Mouse inalámbrico",
+  "cantidad": 20,
+  "estado": "Disponible"
+}
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Mouse Logitech",
+  "descripcion": "Mouse inalámbrico",
+  "cantidad": 20,
+  "estado": "Disponible"
+}
+
+
+
+```
+
+---
+
+## Actualizar producto
+
+Este endpoint permite modificar los datos de un producto existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/inventario/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/inventario/3
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "descripcion": "Mouse inalámbrico de alta precisión",
+  "cantidad": 25
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Mouse Logitech",
+  "descripcion": "Mouse inalámbrico de alta precisión",
+  "cantidad": 25,
+  "estado": "Disponible"
+}
+
+
+
+```
+
+---
+
+## Eliminar producto
+
+Este endpoint permite eliminar un producto del inventario usando su`:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/inventario/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/inventario/3
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Producto eliminado correctamente"
+}
+
+
+```
+---
+
+## Mover stock de un producto
+
+Este endpoint permite modificar la cantidad de stock de un producto (sumar o restar unidades).
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/inventario/:id/mover-stock
+
+### Endpoint
+```bash
+PUT http://localhost:3000/inventario/2/mover-stock
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "cantidad": -3
+}
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Monitor HP",
+  "descripcion": "Monitor 24 pulgadas",
+  "cantidad": 2,
+  "estado": "Disponible"
+}
+
+
+
+
+```
+---
+
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Ana Ruiz",
+    "email": "ana@sena.edu.co"
+  }
+}
+
+
+---
+```
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

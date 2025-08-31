@@ -1,0 +1,81 @@
+---
+title: Estadísticas de Usuarios
+description: Vista para visualizar gráficas sobre solicitudes y distribución de usuarios por rol.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Estadísticas de Usuarios
+
+La **Vista de Estadísticas de Usuarios** permite analizar el comportamiento y la distribución de los usuarios en el sistema. Esta vista incluye gráficos representativos que resumen la actividad y los perfiles de los usuarios.
+
+---
+
+## Objetivo
+
+Brindar una representación visual del número de solicitudes realizadas por cada usuario y de la distribución de los usuarios por sus respectivos roles, con el fin de facilitar el análisis y la gestión de usuarios dentro del sistema.
+
+---
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+
+  <Card title="Solicitudes por usuario" icon="bar-chart">
+    Muestra una gráfica de barras con la cantidad de solicitudes realizadas por cada usuario. Esto ayuda a identificar quiénes son los usuarios más activos.
+  </Card>
+
+  <Card title="Distribución por rol" icon="users">
+    Presenta una gráfica que indica la cantidad de usuarios agrupados por tipo de rol asignado (como Administrador, Instructor, etc.).
+  </Card>
+
+</CardGrid>
+
+---
+
+## Flujo de Uso
+
+1. El usuario accede a la opción **Estadísticas > Usuarios** desde el menú lateral.
+2. Se muestran automáticamente dos gráficas:
+   - Solicitudes por usuario.
+   - Distribución de usuarios por rol.
+3. El usuario puede observar y analizar visualmente la información sobre actividad y perfiles de usuario.
+
+---
+
+## Consideraciones Técnicas
+
+- Las gráficas están construidas usando **Chart.js**.
+- Se consumen endpoints tipo `GET` que entregan datos agregados desde la base de datos.
+- La información proviene de relaciones entre las tablas de usuarios, roles y solicitudes.
+- El frontend usa **React**, **Heroicons** y **TailwindCSS**.
+- La interfaz es **responsive**, compatible con diferentes tamaños de pantalla.
+
+---
+
+## Recomendaciones de uso
+
+- Identificar qué usuarios generan más carga de solicitudes.
+- Evaluar si existe una distribución equilibrada de roles.
+- Apoyar decisiones sobre asignación de permisos o redistribución de tareas.
+
+---
+
+## Capturas referenciales
+
+:::gallery
+
+![Vista de estadísticas de usuarios](/uploads/26bee724-4076-4754-a7b6-3f1ec877c381.png)
+_Gráficas de solicitudes por usuario y usuarios por rol._
+
+:::
+
+---
+
+## Consideraciones Finales
+
+Esta vista tiene como propósito brindar un panorama claro sobre cómo interactúan los usuarios con el sistema y cómo se organizan según su rol. Es una herramienta clave para supervisores y administradores.
+
+::tip
+Puedes ampliar esta vista incluyendo filtros por fecha o rol específico para un análisis más detallado.
+::

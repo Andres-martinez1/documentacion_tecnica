@@ -1,0 +1,109 @@
+---
+title: "Módulo de Ubicación (Municipio, Sede, Sitio, Tipo de Sitio)"
+description: "Documentación técnica para la gestión de ubicaciones: municipios, sedes, sitios y tipos de sitio."
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+El módulo de ubicación permite gestionar toda la estructura geográfica y organizacional relacionada con municipios, sedes, sitios y tipos de sitio dentro del sistema, facilitando un control integral y actualizado de los mismos.
+
+## Objetivo
+
+Garantizar la administración precisa y eficiente de la información referente a municipios, sedes, sitios y tipos de sitios, permitiendo su registro, actualización, búsqueda, listado y eliminación.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Gestión de Municipios" icon="map">
+    Funcionalidades para:
+    - Registrar municipios.
+    - Actualizar información de municipios.
+    - Eliminar municipios.
+    - Buscar municipios por nombre o departamento.
+    - Listar todos los municipios registrados.
+  </Card>
+
+  <Card title="Gestión de Sedes" icon="building">
+    Funcionalidades para:
+    - Registrar sedes.
+    - Actualizar información de sedes.
+    - Eliminar sedes.
+    - Buscar sedes por nombre.
+    - Listar todas las sedes registradas.
+  </Card>
+
+  <Card title="Gestión de Sitios" icon="location-marker">
+    Funcionalidades para:
+    - Registrar sitios.
+    - Actualizar información de sitios.
+    - Eliminar sitios.
+    - Buscar sitios por nombre.
+    - Listar todos los sitios registrados.
+  </Card>
+
+  <Card title="Gestión de Tipos de Sitio" icon="layers">
+    Funcionalidades para:
+    - Registrar tipos de sitio.
+    - Actualizar información de tipos de sitio.
+    - Desactivar tipos de sitio.
+    - Buscar tipos de sitio por nombre.
+    - Listar todos los tipos de sitio registrados.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede a la sección de **Ubicación** desde el menú principal.
+2. Puede:
+   - Crear, modificar o eliminar municipios.
+   - Gestionar sedes relacionadas.
+   - Administrar sitios vinculados y sus tipos.
+   - Realizar búsquedas eficaces por nombre, departamento o estado.
+   - Visualizar listados completos y ordenados para facilitar la consulta.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                    | Prioridad  |
+|--------|----------------------------------------------------------------|------------|
+| RF68   | Registrar un municipio.                                        | Esencial   |
+| RF69   | Actualizar información de un municipio.                        | Esencial   |
+| RF70   | Eliminar un municipio.                                         | Esencial   |
+| RF71   | Buscar un municipio por nombre o departamento.                | Esencial   |
+| RF72   | Listar todos los municipios registrados.                       | Esencial   |
+| RF73   | Registrar una sede.                                            | Esencial   |
+| RF74   | Actualizar información de una sede.                            | Esencial   |
+| RF75   | Eliminar una sede.                                             | Esencial   |
+| RF76   | Buscar una sede por nombre.                                    | Esencial   |
+| RF77   | Listar todas las sedes registradas.                            | Esencial   |
+| RF78   | Registrar un sitio.                                            | Esencial   |
+| RF79   | Actualizar información de un sitio.                            | Esencial   |
+| RF80   | Eliminar un sitio.                                             | Esencial   |
+| RF81   | Buscar un sitio por nombre.                                    | Esencial   |
+| RF82   | Listar todos los sitios registrados.                           | Esencial   |
+| RF83   | Registrar un tipo de sitio.                                    | Esencial   |
+| RF84   | Actualizar información de un tipo de sitio.                    | Esencial   |
+| RF85   | Desactivar un tipo de sitio.                                   | Esencial   |
+| RF86   | Buscar un tipo de sitio por nombre.                            | Esencial   |
+| RF87   | Listar todos los tipos de sitios registrados.                  | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.6** y componentes **Starlight** para una presentación ordenada y clara.
+- Uso de iconos distintivos para cada tipo de gestión para facilitar la navegación.
+- Implementación modular para permitir futuras extensiones o integraciones fácilmente.
+- Funcionalidades de búsqueda y filtrado eficientes para manejo de grandes volúmenes de datos.
+- Validación estricta de datos en formularios para garantizar la integridad de la información.
+- Soporte para paginación y ordenamiento en listados extensos.
+
+## Recomendaciones de Uso
+
+- Mantener actualizada la información geográfica para soporte correcto de otros módulos dependientes.
+- Usar filtros de búsqueda para acelerar la localización de registros específicos.
+- Confirmar antes de eliminar municipios, sedes, sitios o tipos de sitio para evitar pérdida de relaciones importantes.
+- Desactivar tipos de sitio en lugar de eliminarlos para mantener historial y consistencia.
+
+:::tip
+Garantiza la coherencia entre municipios, sedes y sitios para facilitar la trazabilidad y gestión centralizada.
+:::

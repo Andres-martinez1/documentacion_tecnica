@@ -1,0 +1,290 @@
+---
+title: Gestión de productos
+description: Endpoints para la gestión de productos, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todas los productos
+
+Este endpoint se utiliza para obtener la lista completa de productos registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Alcohol Antiséptico",
+    "descripcion": "Solución desinfectante",
+    "fechaVencimiento": "2025-09-01",
+    "idCategoria": { "id": 2, "nombre": "Desinfectantes" },
+    "inventarios": [...],
+    "detalleSolicituds": [...]
+  }
+]
+```
+---
+
+## Obtener un producto por ID
+
+Consulta los datos de un producto específico a partir de su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/1
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Alcohol Antiséptico",
+  "descripcion": "Solución desinfectante",
+  "fechaVencimiento": "2025-09-01",
+  "idCategoria": { "id": 2, "nombre": "Desinfectantes" },
+  "inventarios": [...],
+  "detalleSolicituds": [...]
+}
+```
+
+---
+
+## Crear nueva producto 
+
+Este endpoint permite registrar un nuevo producto en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/productos
+
+### Endpoint
+```bash
+POST http://localhost:3000/productos
+
+```
+
+### Ejemplo de Solicitud 
+```json
+{
+  "nombre": "Guantes de látex",
+  "descripcion": "Guantes desechables",
+  "fechaVencimiento": "2026-01-10",
+  "idCategoria": 3
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 5,
+  "nombre": "Guantes de látex",
+  "descripcion": "Guantes desechables",
+  "fechaVencimiento": "2026-01-10",
+  "idCategoria": { "id": 3, "nombre": "Insumos médicos" },
+  "inventarios": [],
+  "detalleSolicituds": []
+}
+```
+---
+
+## Actualizar producto  existente
+
+Permite modificar la información de una producto  ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/productos/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/productos/2
+```
+
+### Ejemplo de Solicitud
+```json
+{
+  "nombre": "Guantes quirúrgicos",
+  "descripcion": "Guantes de mayor calidad"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 5,
+  "nombre": "Guantes quirúrgicos",
+  "descripcion": "Guantes de mayor calidad",
+  "fechaVencimiento": "2026-01-10",
+  "idCategoria": { "id": 3, "nombre": "Insumos médicos" },
+  "inventarios": [...],
+  "detalleSolicituds": [...]
+}
+```
+
+---
+
+## Eliminar producto 
+
+Elimina un producto del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/productos/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/productos/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Producto eliminado correctamente"
+}
+```
+
+---
+
+## Obtener productos vencidos
+
+Lista de productos cuya fecha de vencimiento ya pasó.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/vencidos
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/vencidos
+
+```
+
+
+---
+
+## Obtener productos próximos a vencer
+
+Obtiene los productos que vencerán en los próximos 7 días.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/proximos-vencer
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/proximos-vencer
+
+
+```
+
+## Productos más solicitados por usuario
+
+Lista los usuarios que más productos han solicitado, con su total.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/solicitados-por-usuario
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/solicitados-por-usuario
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "idUsuario": 2,
+    "nombreCompleto": "María Pérez",
+    "totalSolicitado": 120
+  }
+]
+```
+
+## Productos con mayor movimiento
+
+Devuelve los productos con más solicitudes realizadas.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/mayor-movimiento
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/mayor-movimiento
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "nombre": "Mascarilla N95",
+    "totalMovimiento": 300
+  }
+]
+```
+---
+
+## Obtener productos agrupados por sitio
+
+Muestra el stock de productos agrupado por sede o sitio.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/por-sitio
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/por-sitio
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "nombreSitio": "Sede Norte",
+    "nombreProducto": "Jabón antibacterial",
+    "stock": 45
+  }
+]
+```
+
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/usuario/perfil
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 7,
+    "nombre": "Laura Gómez",
+    "email": "laura@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

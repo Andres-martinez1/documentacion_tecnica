@@ -1,0 +1,80 @@
+---
+title: Detalle de Solicitud
+description: Vista para consultar y administrar los ítems de cada solicitud de materiales.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Detalle de Solicitud** permite al usuario visualizar, crear, editar y eliminar los ítems asociados a una solicitud específica de materiales.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Detalles" icon="rows-3">
+    Muestra los ítems de una solicitud en curso. Columnas visibles:
+    - ID
+    - Cantidad solicitada
+    - Observaciones
+    - Producto solicitado
+    - ID de la solicitud
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por texto en observaciones o nombre de producto y filtro por estado si aplica.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Cantidad, Observaciones, Producto, Solicitud. Ideal para personalizar la vista a cada necesidad.
+  </Card>
+
+  <Card title="Formulario: Nuevo Detalle" icon="plus">
+    Se abre un modal o sección para crear un nuevo ítem dentro de la solicitud:
+    - Cantidad solicitada (campo numérico)
+    - Observaciones (campo de texto)
+    - Selector de Producto con botón […] para crear uno rápidamente
+    - Selector de Solicitud con botón […] para asociar a una solicitud existente o nueva
+    - Botones **Cancelar** y **Crear detalle**
+  </Card>
+
+  <Card title="Editar Detalle" icon="pencil">
+    Desde el menú de acciones de cada fila se puede modificar los campos de cantidad, observaciones, producto o solicitud.
+  </Card>
+
+  <Card title="Eliminar Detalle" icon="trash">
+    La vista ofrece una opción de eliminar con confirmación previa para remover un ítem del detalle de solicitud.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. Se muestra una tabla con los ítems existentes para una solicitud específica.
+2. El usuario puede:
+   - Buscar por observaciones, producto o estado.
+   - Crear un nuevo ítem mediante el botón de **Nuevo Detalle**.
+   - Editar o eliminar ítems existentes.
+   - Activar o desactivar columnas visibles.
+3. Los botones de **[…]** en los select permiten crear un producto o solicitud rápida sin salir de la vista.
+
+:::tip[color=purple]
+Los botones **[…]** junto a los select permiten crear rápido un producto o asociar una nueva solicitud sin abandonar la vista actual.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS** y UX consistente en Starlight.
+- El buscador realiza filtrado en vivo por observaciones, producto o estado.
+- La tabla y los formularios permiten edición rápida con estado reactivo y actualizaciones sin recarga total.
+- La creación rápida de producto o solicitud se realiza mediante modal embebido o mini-formulario inline.
+
+:::info[color=purple]
+Esta vista es esencial para completar el ciclo de gestión de solicitudes y mantener trazabilidad en inventario de materiales.
+:::
+
+## Recomendaciones
+
+- Verifica que cada ítem esté asociado a un producto válido y a una solicitud activa.
+- No elimines ítems sin confirmar, especialmente si ya formaron parte de entregas.
+- Mantén actualizados los catálogos de productos y solicitudes para una gestión fluida.
+
+:::caution[color=purple]
+Eliminar un detalle puede afectar registros de entrega o informes. Confirma siempre antes de borrar cualquier dato.
+:::

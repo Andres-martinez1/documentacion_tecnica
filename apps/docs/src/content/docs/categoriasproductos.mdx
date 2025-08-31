@@ -1,0 +1,157 @@
+---
+title: Gestión de Áreas
+description: Endpoints para la gestión de áreas, incluyendo creación, actualización, obtención y eliminación.
+---
+
+## Listar áreas
+
+Este endpoint se utiliza para obtener la lista de todas las áreas registradas en el sistema.
+La respuesta será un arreglo de objetos JSON, donde cada objeto representa un área con sus datos.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/areas`
+
+### Endpoint
+```bash
+GET http://localhost:3000/areas
+```
+
+### Ejemplo de respuesta
+
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Electrónica",
+    "descripcion": "Productos electrónicos"
+  },
+  {
+    "id": 2,
+    "nombre": "Papelería",
+    "descripcion": "Material de oficina y papelería"
+  }
+]
+
+```
+
+---
+
+## Obtener una categoría por ID
+
+Este endpoint permite obtener los datos de una categoría específica usando su`id`.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/categorias-productos/:id`
+
+### Endpoint
+```bash
+GET GET http://localhost:3000/categorias-productos/1
+```
+
+### Ejemplo de respuesta
+
+```json
+{
+  "id": 1,
+  "nombre": "Electrónica",
+  "descripcion": "Productos electrónicos"
+}
+
+```
+
+---
+
+## Crear categoría
+
+Este endpoint permite crear una nueva categoría de producto enviando los datos necesarios en formato JSON.
+
+
+**Método:** `POST`  
+**URL:** `http://localhost:3000/categorias-productos`
+
+### Endpoint
+```bash
+POST POST http://localhost:3000/categorias-productos
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Herramientas",
+  "descripcion": "Categoría para herramientas manuales y eléctricas"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Herramientas",
+  "descripcion": "Categoría para herramientas manuales y eléctricas"
+}
+
+```
+
+---
+
+## Actualizar categoría
+
+Este endpoint actualiza los datos de una categoría existente. Se debe enviar el `:id` en la URL y los campos a modificar en el cuerpo. 
+
+**Método:** `PUT`  
+**URL:** `http://localhost:3000/categorias-productos/:id`
+
+### Endpoint
+```bash
+PUT PUT http://localhost:3000/categorias-productos/3
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Herramientas y Equipos",
+  "descripcion": "Herramientas manuales, eléctricas y equipos"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Herramientas y Equipos",
+  "descripcion": "Herramientas manuales, eléctricas y equipos"
+}
+
+```
+
+---
+
+## Eliminar categoría
+
+Este endpoint elimina una categoría del sistema usando su`:id`.
+
+**Método:** `DELETE`  
+**URL:** `http://localhost:3000/categorias-productos/:id`
+
+### Endpoint
+```bash
+DELETE DELETE http://localhost:3000/categorias-productos/3
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message":  "Categoría eliminada correctamente"
+}
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

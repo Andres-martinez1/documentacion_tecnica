@@ -1,0 +1,83 @@
+---
+title: Sedes
+description: Vista para gestionar las sedes asociadas a los centros de formación.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Sedes** permite crear, consultar, editar y eliminar sedes, además de asociarlas a centros de formación específicos.
+
+## Objetivo
+
+Facilitar la administración de sedes, permitiendo a los usuarios gestionar eficientemente su información y su relación con los centros de formación.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Sedes" icon="rows-3">
+    Muestra la lista de sedes registradas. Columnas visibles:
+    - ID
+    - Nombre de la Sede
+    - Dirección
+    - Centro de Formación Asociado
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por **Nombre** o **Centro de Formación** para facilitar la localización de registros específicos.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Nombre, Dirección y Centro de Formación. Esto ayuda a adaptar la tabla a diferentes necesidades de visualización.
+  </Card>
+
+  <Card title="Formulario: Nueva Sede" icon="plus">
+    Se abre un modal o sección lateral para registrar una nueva sede. Contiene:
+    - Campo de texto para el **Nombre de la Sede**
+    - Campo de texto para la **Dirección**
+    - Select para el **Centro de Formación Asociado**
+    - Botones **Cancelar** y **Registrar Sede**
+
+    El diseño del formulario mantiene la coherencia con el resto del sistema para una experiencia fluida.
+  </Card>
+
+  <Card title="Editar Sede" icon="pencil">
+    Permite modificar el nombre, dirección o centro de formación asociado mediante un modal o formulario lateral accesible desde el menú de acciones.
+  </Card>
+
+  <Card title="Eliminar Sede" icon="trash">
+    Opción de eliminar una sede con confirmación previa. Esto remueve el registro de la base de datos junto con sus asociaciones directas.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. La tabla inicial muestra todas las sedes junto a su dirección y el centro de formación al que pertenecen.
+2. El usuario puede:
+   - Buscar sedes por nombre o por centro de formación.
+   - Crear una nueva sede desde el botón **Nueva Sede**.
+   - Editar o eliminar registros existentes desde el menú de acciones.
+   - Personalizar la tabla con el botón de **columnas visibles**.
+
+:::tip[color=purple]
+El buscador permite encontrar rápidamente sedes específicas dentro de centros de formación amplios.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS** bajo una estructura modular y escalable.
+- Uso de filtros en vivo para una experiencia de búsqueda fluida.
+- La asociación con centros de formación se realiza a través de un `select` dinámico.
+- Confirmación obligatoria antes de eliminar para evitar errores involuntarios.
+
+:::info[color=purple]
+Esta vista es clave para el control de ubicación y dependencia organizacional de los recursos.
+:::
+
+## Recomendaciones
+
+- Verifica que cada sede tenga un centro de formación asignado correctamente.
+- Usa nombres y direcciones oficiales para mantener la estandarización en los registros.
+- No dupliques nombres de sedes dentro de un mismo centro de formación.
+
+:::caution[color=purple]
+Eliminar una sede puede afectar otras vistas relacionadas como áreas o productos. Revisa las asociaciones antes de confirmar la eliminación.
+:::

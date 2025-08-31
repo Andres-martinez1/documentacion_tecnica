@@ -1,0 +1,98 @@
+---
+title: Gestión de Productos, Categorías e Inventario
+description: Vista y requerimientos funcionales para administrar productos, categorías e inventarios dentro del sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+
+La **Gestión de Productos, Categorías e Inventario** permite administrar eficazmente el ciclo completo de vida de productos, sus categorías y el control detallado del inventario.
+
+## Objetivo
+
+Asegurar un manejo eficiente y actualizado de categorías, productos e inventario para facilitar su registro, consulta, actualización y eliminación.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Categorías de Productos" icon="tags">
+    Funcionalidades para:
+    - Registrar nuevas categorías.
+    - Actualizar datos de categorías existentes.
+    - Eliminar categorías.
+    - Listar todas las categorías registradas.
+    - Buscar categorías por nombre o código UNSPSC.
+  </Card>
+
+  <Card title="Gestión de Productos" icon="box-open">
+    Funcionalidades para:
+    - Registrar nuevos productos o elementos formativos.
+    - Actualizar la información de productos.
+    - Eliminar productos del sistema.
+    - Listar todos los productos registrados.
+    - Buscar productos por nombre, descripción o categoría.
+  </Card>
+
+  <Card title="Inventario" icon="warehouse">
+    Funcionalidades para:
+    - Registrar elementos en inventario.
+    - Actualizar la información del inventario.
+    - Eliminar elementos del inventario.
+    - Buscar inventario por producto o sitio.
+    - Listar todos los elementos en inventario.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde el menú principal a la sección **Productos y Inventario**.
+2. Puede:
+   - Crear, modificar o eliminar categorías de productos.
+   - Registrar nuevos productos o elementos formativos y gestionarlos.
+   - Controlar el inventario asociado a productos en diferentes sitios.
+   - Realizar búsquedas eficientes por nombre, código, descripción, categoría o sitio.
+   - Visualizar listados completos y paginados de categorías, productos e inventarios.
+
+## Requerimientos Funcionales
+
+Los siguientes requerimientos funcionales son esenciales para garantizar la correcta operación de la gestión de productos, categorías e inventario:
+
+| Código | Descripción                                                                       |
+|--------|-----------------------------------------------------------------------------------|
+| RF18   | Registrar una categoría de productos.                                            |
+| RF19   | Actualizar información de una categoría de producto.                            |
+| RF20   | Eliminar una categoría de producto.                                             |
+| RF21   | Listar todas las categorías registradas.                                        |
+| RF22   | Buscar una categoría por nombre o código UNSPSC.                                |
+| RF23   | Registrar un nuevo producto o elemento formativo.                               |
+| RF24   | Actualizar información de un producto.                                          |
+| RF25   | Eliminar un producto del sistema.                                               |
+| RF26   | Buscar un producto por nombre, descripción o categoría.                         |
+| RF27   | Listar todos los productos registrados.                                         |
+| RF28   | Registrar elementos en el inventario.                                           |
+| RF29   | Actualizar información del inventario.                                          |
+| RF30   | Eliminar un elemento del inventario.                                            |
+| RF31   | Buscar en el inventario por producto o sitio.                                   |
+| RF32   | Listar todos los elementos en inventario.                                       |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.2** y componentes Starlight.
+- Uso consistente de iconos para facilitar la identificación rápida de módulos.
+- Soporte para búsquedas con filtros y paginación para optimizar la experiencia de usuario.
+- Validación de entrada de datos en formularios para mantener integridad.
+- Modularidad en la implementación para facilitar mantenimiento y extensibilidad.
+
+## Recomendaciones de Uso
+
+- Mantener las categorías actualizadas y bien definidas para la correcta clasificación de productos.
+- Revisar y actualizar el inventario periódicamente para reflejar la realidad física.
+- Usar filtros y búsquedas para agilizar la consulta y gestión de productos e inventario.
+- Confirmar datos antes de eliminar categorías, productos o inventario para evitar pérdida de información.
+
+:::tip
+Mantén una nomenclatura clara y consistente para categorías y productos para asegurar la trazabilidad y gestión óptima.
+:::

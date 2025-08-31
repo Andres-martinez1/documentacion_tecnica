@@ -1,0 +1,75 @@
+---
+title: Módulo de Estadísticas (Productos, Usuarios, Sitios)
+description: Documentación técnica para el modulo de estadísticas sobre productos, usuarios y sitios con integración API REST.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+El módulo de estadísticas permite visualizar indicadores clave sobre productos solicitados por usuario, distribución de usuarios por rol, cantidad de solicitudes, y estado de sitios activos e inactivos. Los datos estadísticos se obtienen mediante API REST desde el backend para asegurar información actualizada y confiable.
+
+## Objetivo
+
+Proporcionar información estadística precisa y oportuna que facilite el análisis y la toma de decisiones operativas relacionadas con productos, usuarios y sitios.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Estadísticas de Productos" icon="box">
+    - Mostrar la cantidad total de productos solicitados por cada usuario.
+    - Obtener datos estadísticos de productos desde el backend vía API REST.
+  </Card>
+
+  <Card title="Estadísticas de Usuarios" icon="users">
+    - Mostrar distribución de usuarios según su rol.
+    - Mostrar cantidad de solicitudes realizadas por usuario.
+    - Obtener datos estadísticos de usuarios desde el backend vía API REST.
+  </Card>
+
+  <Card title="Estadísticas de Sitios" icon="building-four">
+    - Mostrar cantidad de sitios clasificados como activos e inactivos.
+    - Obtener datos estadísticos de sitios desde el backend vía API REST.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede al módulo de estadísticas desde el menú principal.
+2. Visualiza informes y gráficos basados en datos obtenidos en tiempo real vía API.
+3. Puede consultar indicadores clave para análisis de rendimiento y operación.
+4. Interactúa con filtros para segmentar datos por usuario, rol, estado o fecha.
+5. Exporta o comparte reportes con facilidad según necesidades.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                                                          | Prioridad  |
+|--------|----------------------------------------------------------------------------------------------------|------------|
+| RF53   | Mostrar la cantidad total de productos solicitados por cada usuario.                               | Esencial   |
+| RF54   | Obtener los datos estadísticos de productos desde el backend mediante una API REST.                | Esencial   |
+| RF55   | Mostrar la distribución de usuarios según su rol.                                                  | Esencial   |
+| RF56   | Mostrar la cantidad de solicitudes realizadas por cada usuario.                                    | Esencial   |
+| RF57   | Obtener los datos estadísticos de usuarios desde el backend mediante una API REST.                 | Esencial   |
+| RF58   | Mostrar la cantidad de sitios clasificados como activos e inactivos.                               | Esencial   |
+| RF59   | Obtener los datos estadísticos de sitios desde el backend mediante una API REST.                   | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.4** usando componentes **Starlight**.
+- La interfaz visualiza estadísticas mediante gráficos o tablas basadas en datos refrescados desde API REST.
+- Integración mediante fetch o librerías HTTP para consumir los endpoints estadísticos del backend.
+- Soporte para filtros dinámicos y actualizaciones en tiempo real.
+- Validación de integridad y manejo de errores en la obtención de datos.
+- Diseño responsivo y accesible para múltiples dispositivos.
+
+## Recomendaciones de Uso
+
+- Mantener adecuadamente configuradas las APIs REST backend para asegurar datos confiables.
+- Revisar periódicamente las estadísticas para detectar tendencias y necesidades de operación.
+- Utilizar filtros para segmentar la información según análisis requerido.
+- Considerar implementar exportación de reportes para facilitar la difusión de la información.
+
+:::tip
+Para optimizar rendimiento, caché local puede ser empleado con refresco periódico de datos desde API.
+:::

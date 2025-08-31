@@ -1,0 +1,182 @@
+---
+title: Gestión de Roles 
+description: Endpoints para la gestión de roles, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todos los roles
+
+Este endpoint se utiliza para obtener la lista completa de roles registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/roles
+
+### Endpoint
+```bash
+GET http://localhost:3000/roles
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Administrador"
+  },
+  {
+    "id": 2,
+    "nombre": "Instructor"
+  }
+]
+
+```
+---
+
+## Obtener un rol por ID
+
+Devuelve los datos de un rol específico según su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/roles/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/roles/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Administrador"
+}
+
+```
+
+---
+
+## Crear nuevo rol
+
+Este endpoint permite registrar un nuevo rol en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/roles
+
+### Endpoint
+```bash
+POST http://localhost:3000/roles
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Coordinador"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Coordinador"
+}
+
+```
+---
+
+## Actualizar rol existente
+
+Permite modificar la información de un rol ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/roles/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/roles/2
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Instructor Líder"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Instructor Líder"
+}
+
+```
+
+---
+
+## Eliminar rol
+
+Elimina un rol existente del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/roles/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/roles/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Rol eliminado correctamente"
+}
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/roles/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/roles/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Carlos Pérez",
+    "email": "carlos@sena.edu.co"
+  }
+}
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

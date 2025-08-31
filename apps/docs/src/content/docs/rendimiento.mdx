@@ -1,0 +1,57 @@
+---
+title: Requisitos No Funcionales - Rendimiento
+description: Documentación técnica de los requisitos no funcionales específicos de rendimiento para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales relacionados con el rendimiento establecen los estándares mínimos para asegurar que el sistema responda de manera ágil y eficiente, brindando una experiencia satisfactoria al usuario, incluso bajo condiciones de carga normales y simultaneidad.
+
+## Objetivo
+
+Garantizar tiempos óptimos de respuesta en consultas y operaciones, soporte adecuado para usuarios concurrentes y generación eficiente de reportes, mediante una paginación estratégica y recursos tecnológicos apropiados.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                               | Prioridad |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF01  | Tiempo de respuesta para consultas simples (listados, búsquedas básicas) menor a 2 segundos bajo condiciones normales de operación.       | Esencial  |
+| RNF02  | Tiempo de respuesta para operaciones CRUD (crear, actualizar, eliminar) menor a 3 segundos para asegurar una experiencia fluida.           | Esencial  |
+| RNF03  | Generación de reportes PDF con hasta 1000 registros en menos de 10 segundos, manteniendo calidad y formato profesional en el documento.   | Esencial  |
+| RNF04  | Soporte para al menos 50 usuarios concurrentes trabajando simultáneamente sin degradación significativa del rendimiento.                   | Esencial  |
+| RNF05  | Implementación de paginación automática en listados, mostrando un máximo de 25 registros por página para optimizar tiempos de carga.        | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Optimización de Consultas" icon="chart-line">
+    - Utilizar índices de base de datos adecuados y consultas optimizadas para reducir tiempos de respuesta en listados y búsquedas.
+  </Card>
+  <Card title="Procesos CRUD" icon="database">
+    - Optimizar las transacciones de crear, actualizar y eliminar datos, manejando correctamente bloqueos y referencias para minimizar tiempos.
+  </Card>
+  <Card title="Generación de Reportes" icon="file-report">
+    - Implementar procesos asíncronos o en segundo plano para generar reportes pesados sin bloquear la interfaz de usuario, asegurando formato y calidad profesional.
+  </Card>
+  <Card title="Usuarios Concurrentes" icon="users">
+    - Diseñar la arquitectura para soportar concurrencia, usando técnicas como hilos ligeros, balanceo de carga y caché para mantener el rendimiento.
+  </Card>
+  <Card title="Paginación Eficiente" icon="pagination">
+    - Implementar paginación del lado servidor para evitar sobrecarga y mejorar la experiencia de navegación con listas extensas.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Monitorizar y medir continuamente los tiempos de respuesta en ambientes de prueba y producción.
+- Ajustar índices y optimizar consultas según patrones de uso detectados.
+- Implementar sistemas de caché donde sea viable para acelerar consultas repetidas.
+- Realizar pruebas de carga para validar soporte de usuarios concurrentes y escalabilidad.
+- Configurar parámetros de paginación para balancear entre experiencia de usuario y rendimiento del sistema.
+
+:::tip
+Un buen diseño y monitoreo del rendimiento asegura la estabilidad y satisfacción del usuario, especialmente en sistemas con alta demanda y volumen de datos.
+:::

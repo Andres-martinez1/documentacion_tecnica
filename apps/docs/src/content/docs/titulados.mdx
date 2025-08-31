@@ -1,0 +1,80 @@
+---
+title: Gestión de Titulados
+description: Vista para consultar y administrar los programas titulados.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Titulados** permite al usuario consultar, registrar, editar y eliminar los programas titulados que existen en el sistema.
+
+## Objetivo
+
+Brindar una interfaz clara y funcional para la gestión de los programas titulados, con opciones de filtrado, búsqueda y acciones rápidas que optimizan la administración de estos registros.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Programas Titulados" icon="rows-3">
+    Presenta una tabla con los siguientes campos:
+    - ID
+    - Nombre
+    - Fichas
+    - Acciones
+
+    Soporta paginación, ordenamiento y búsqueda por nombre del programa.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite al usuario mostrar u ocultar columnas específicas: ID, Nombre, Fichas. Esto mejora la personalización de la vista.
+  </Card>
+
+  <Card title="Modal: Nuevo Titulado" icon="plus">
+    El botón "Nuevo Titulado" abre un formulario emergente con el campo:
+    - Nombre (texto)
+
+    El formulario incluye botones de **Cancelar** y **Crear** para el manejo del registro.
+  </Card>
+
+  <Card title="Modal: Editar Titulado" icon="pencil">
+    Desde el menú de acciones por fila, permite modificar el nombre del programa titulado seleccionado.
+  </Card>
+
+  <Card title="Eliminar Titulado" icon="trash">
+    Opción dentro del menú de acciones para eliminar un programa titulado. Muestra un cuadro de confirmación antes de proceder.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Formación → Gestión de Titulados**.
+2. Puede:
+   - Buscar programas titulados por nombre.
+   - Crear un nuevo programa titulado usando el botón correspondiente.
+   - Editar o eliminar un titulado desde las acciones por fila.
+   - Personalizar las columnas visibles de la tabla.
+
+:::tip
+La columna "Fichas" muestra cuántas fichas están asociadas al programa titulado.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React** y estilos con **TailwindCSS**.
+- El formulario valida que el campo "Nombre" no esté vacío.
+- La tabla permite búsqueda en tiempo real por nombre del titulado.
+- Las acciones de editar y eliminar están disponibles en el menú contextual de cada fila.
+
+:::tip
+Antes de eliminar un titulado, verifica si tiene fichas asociadas para evitar inconsistencias en los registros.
+:::
+
+## Recomendaciones de Uso
+
+- Utiliza nombres precisos para los programas titulados.
+- Verifica si el titulado ya existe antes de crearlo para evitar duplicados.
+- Usa el buscador para encontrar programas específicos de forma rápida.
+- Ajusta las columnas visibles según tu flujo de trabajo para una visualización más clara.
+
+:::tip
+Es recomendable mantener la columna "Fichas" visible para tener control sobre cuántas fichas están relacionadas a cada programa.
+:::

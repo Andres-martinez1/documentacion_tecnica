@@ -1,0 +1,80 @@
+---
+title: Movimientos de Inventario
+description: Vista para registrar y administrar las entradas y salidas del inventario.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Movimientos de Inventario** permite al usuario registrar, consultar, editar y eliminar los movimientos asociados al stock de materiales, clasificándolos como entradas o salidas.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Movimientos" icon="rows-3">
+    Muestra los movimientos registrados en el inventario. Columnas visibles:
+    - ID
+    - Tipo de movimiento (Entrada / Salida)
+    - Cantidad
+    - Fecha
+    - Inventario asociado
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por tipo, fecha o inventario para filtrar los movimientos.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Tipo, Cantidad, Fecha, Inventario. Facilita una visualización personalizada según las necesidades del usuario.
+  </Card>
+
+  <Card title="Formulario: Nuevo Movimiento" icon="plus">
+    Se abre un modal o sección para registrar un nuevo movimiento:
+    - Tipo (select con opciones **Entrada** o **Salida**)
+    - Cantidad (campo numérico)
+    - Fecha (selector de fecha)
+    - Selector de Inventario con botón **[…]** para crear uno rápidamente
+    - Botones **Cancelar** y **Registrar movimiento**
+  </Card>
+
+  <Card title="Editar Movimiento" icon="pencil">
+    Desde el menú de acciones se puede modificar el tipo, cantidad, fecha o el inventario asociado del movimiento.
+  </Card>
+
+  <Card title="Eliminar Movimiento" icon="trash">
+    Opción de eliminar con confirmación previa para remover un registro de movimiento del inventario.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. Se muestra una tabla con todos los movimientos del inventario.
+2. El usuario puede:
+   - Buscar por tipo, fecha o inventario.
+   - Registrar un nuevo movimiento mediante el botón **Nuevo Movimiento**.
+   - Editar o eliminar movimientos existentes desde el menú de acciones.
+   - Activar o desactivar columnas visibles.
+3. Los botones **[…]** en los select permiten crear un inventario nuevo sin salir de la vista.
+
+:::tip[color=purple]
+Los botones **[…]** al lado de los select permiten crear nuevas opciones rápidamente para facilitar el flujo de trabajo.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS**, usando la experiencia visual de Starlight.
+- Buscador con filtrado en vivo por tipo de movimiento, fecha o inventario.
+- Los formularios permiten edición rápida y dinámica sin recarga de página.
+- La creación rápida de inventario se gestiona mediante modales o formularios embebidos.
+
+:::info[color=purple]
+Esta vista garantiza la trazabilidad de todos los movimientos de stock dentro del sistema de inventario.
+:::
+
+## Recomendaciones
+
+- Verifica siempre que los datos del movimiento coincidan con la realidad del inventario.
+- Asegúrate de no duplicar entradas o salidas por error.
+- Mantén los datos del inventario actualizados para evitar errores de stock.
+
+:::caution[color=purple]
+Eliminar un movimiento puede alterar el historial del inventario. Realiza esta acción solo cuando sea estrictamente necesario y con confirmación.
+:::

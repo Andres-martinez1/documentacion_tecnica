@@ -1,0 +1,91 @@
+---
+title: Gestión de Centros de Formación
+description: Vista para consultar y administrar los centros de formación disponibles.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Centros de Formación** permite al usuario consultar, registrar, editar y eliminar los centros de formación registrados en el sistema.
+
+## Objetivo
+
+Brindar una interfaz organizada y funcional para gestionar los centros de formación, facilitando su registro, edición y consulta de forma eficiente, con herramientas de búsqueda, filtros y acciones rápidas.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Centros de Formación" icon="rows-3">
+    Muestra una tabla con los centros de formación existentes. Columnas visibles:
+    - ID
+    - Nombre
+    - Ubicación
+    - Teléfono
+    - Email
+    - Municipio
+    - # Sedes
+    - Acciones
+
+    Incluye paginación y barra de búsqueda por nombre, ubicación o municipio.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite mostrar u ocultar columnas específicas de la tabla (ID, Nombre, Ubicación, Teléfono, Email, Municipio, # Sedes). Útil para personalizar la vista según las necesidades del usuario.
+  </Card>
+
+  <Card title="Modal: Nuevo Centro de Formación" icon="plus">
+    Botón "Nuevo Centro" que abre un formulario emergente con:
+    - Campo de nombre (texto)
+    - Campo de ubicación (texto)
+    - Campo de teléfono (texto)
+    - Campo de email (texto)
+    - Selector de municipio (lista de municipios disponibles)
+    
+    El selector de municipio incluye un botón **"+"** para agregar un nuevo municipio de forma rápida.
+
+    El formulario ofrece botones de **Cancelar** y **Crear** centro de formación.
+  </Card>
+
+  <Card title="Modal: Editar Centro de Formación" icon="pencil">
+    Permite modificar un centro de formación existente. Se accede desde el menú de acciones por fila. Se pueden editar los mismos campos usados al crear.
+  </Card>
+
+  <Card title="Eliminar Centro de Formación" icon="trash">
+    Disponible desde el menú de acciones por fila. Muestra un cuadro de confirmación antes de eliminar el centro de forma definitiva.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Formación → Gestión de Centros de Formación**.
+2. Puede:
+   - Buscar centros existentes usando filtros de nombre, ubicación o municipio.
+   - Crear un nuevo centro de formación con los datos requeridos.
+   - Editar o eliminar centros desde las acciones por fila.
+   - Agregar municipios directamente desde el modal de registro.
+   - Cambiar las columnas visibles de la tabla según necesidades.
+
+:::tip
+El número de sedes asociadas a cada centro se actualiza automáticamente al agregar o quitar sedes vinculadas.
+:::
+
+## Consideraciones Técnicas
+
+- Vista implementada con **React** y estilos con **TailwindCSS**.
+- El modal de creación y edición incluye validación de campos requeridos.
+- El selector de municipio ofrece opciones dinámicas y creación rápida desde el formulario.
+- La tabla soporta búsqueda en vivo, paginación y control de columnas.
+
+:::tip
+Se recomienda validar el teléfono y el email antes de registrar un nuevo centro de formación.
+:::
+
+## Recomendaciones de Uso
+
+- Mantén actualizada la lista de municipios para una mejor asociación.
+- Asegúrate de no eliminar centros que aún tienen sedes activas.
+- Usa el filtro de columnas para visualizar solo los campos relevantes.
+- Aprovecha la búsqueda para ubicar centros rápidamente según ubicación o municipio.
+
+:::tip
+Eliminar un centro asociado a sedes puede generar inconsistencias en la trazabilidad. Verifica siempre antes de eliminar.
+:::

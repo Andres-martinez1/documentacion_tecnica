@@ -1,0 +1,56 @@
+---
+title: Requisitos No Funcionales - Mantenibilidad
+description: Documentación técnica de los requisitos no funcionales específicos de mantenibilidad para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de mantenibilidad establecen las pautas para desarrollar un sistema fácil de modificar, extender y mantener a largo plazo, garantizando calidad, claridad y flexibilidad.
+
+## Objetivo
+
+Fomentar el desarrollo con buenas prácticas que permitan actualizaciones, correcciones y nuevas funcionalidades sin impactos negativos en otros componentes, facilitando la sostenibilidad del sistema.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                    | Prioridad |
+|--------|--------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF22  | El sistema debe desarrollarse siguiendo una arquitectura modular que permita modificaciones y extensiones futuras sin afectar otros componentes. | Esencial  |
+| RNF23  | El código fuente debe estar documentado claramente mediante comentarios y cumplir con los estándares de codificación de TypeScript/JavaScript. | Esencial  |
+| RNF24  | Se deben utilizar variables de entorno y archivos de configuración externos para los parámetros del sistema, facilitando cambios sin modificar código. | Esencial  |
+| RNF25  | La documentación técnica completa debe generarse usando Astro como framework de documentación estática.                       | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Arquitectura Modular" icon="puzzle-piece">
+    - Diseñar el sistema en módulos independientes que permitan actualizaciones o sustituciones sin impacto en todo el sistema.
+  </Card>
+
+  <Card title="Código Documentado" icon="code">
+    - Mantener un código fuente limpio y fácil de entender, utilizando comentarios descriptivos y siguiendo los estándares y buenas prácticas de TypeScript y JavaScript.
+  </Card>
+
+  <Card title="Configuración Externa" icon="cogs">
+    - Utilizar variables de entorno (.env) y archivos de configuración externos para parámetros modificables, separando configuración del código fuente.
+  </Card>
+
+  <Card title="Documentación Técnica con Astro" icon="book">
+    - Generar y mantener la documentación completa y actualizada usando Astro para facilitar el acceso, lectura y mantenimiento de la información técnica.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Mantener el código organizado por módulos o capas con responsabilidades claras.
+- Documentar todas las funciones, clases y componentes para facilitar el entendimiento por nuevos desarrolladores.
+- Usar herramientas para validar estándares de codificación y calidad (linters, formatters).
+- Configurar entornos para separar desarrollo, pruebas y producción mediante variables y archivos externos.
+- Actualizar continuamente la documentación técnica conforme avance el desarrollo y cambios.
+
+:::tip
+Una buena mantenibilidad reduce costos y tiempos de desarrollo futuros y facilita la incorporación de nuevos miembros al equipo.
+:::

@@ -1,0 +1,63 @@
+---
+title: Requisitos No Funcionales - Estándares
+description: Documentación técnica de los requisitos no funcionales sobre estándares de desarrollo y documentación del sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de estándares definen las normas y buenas prácticas que deben seguirse en el desarrollo, documentación, intercambio de datos y control de versiones para asegurar calidad, consistencia y mantenibilidad en el sistema.
+
+## Objetivo
+
+Establecer lineamientos claros sobre el diseño de la API, formato de datos, documentación técnica, nomenclatura de código y base de datos, así como políticas de control de versiones, que permitan un desarrollo ordenado, intercambiable y bien documentado.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                              | Prioridad |
+|--------|--------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF41  | La API debe seguir principios REST utilizando métodos HTTP apropiados (GET, POST, PUT, DELETE) y códigos de estado estándar. | Esencial  |
+| RNF42  | Utilizar JSON como formato estándar para el intercambio de datos entre frontend y backend.                               | Esencial  |
+| RNF43  | Generar documentación completa del sistema usando Astro como framework de documentación estática, incluyendo guías técnicas y de usuario. | Esencial  |
+| RNF44  | Seguir convenciones camelCase para JavaScript/TypeScript y snake_case para la base de datos PostgreSQL.                   | Esencial  |
+| RNF45  | Utilizar Git con estrategia de branching y mensajes de commit siguiendo conventional commits.                             | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="API RESTful" icon="server">
+    - Diseñar y construir la API siguiendo las mejores prácticas REST, usando métodos HTTP adecuados (GET, POST, PUT, DELETE) y retornando códigos de estado HTTP estándar para reflejar el resultado de cada operación.
+  </Card>
+
+  <Card title="Formato de Datos JSON" icon="file-code">
+    - Utilizar JSON como formato universal para la comunicación entre frontend y backend, asegurando compatibilidad y facilidad en el procesamiento de datos.
+  </Card>
+
+  <Card title="Documentación con Astro" icon="book-open">
+    - Mantener documentación generada con Astro que incluya tanto guías técnicas como de usuario, facilitando la comprensión y uso correcto del sistema.
+  </Card>
+
+  <Card title="Convenciones de Nomenclatura" icon="font">
+    - Aplicar camelCase para nombres de variables, funciones y objetos en JavaScript/TypeScript.
+    - Usar snake_case para nombres de tablas y columnas en PostgreSQL para mantener consistencia y legibilidad.
+  </Card>
+
+  <Card title="Control de Versiones con Git" icon="git-alt">
+    - Adoptar una estrategia de branching clara (por ejemplo, Git Flow o trunk-based development).
+    - Escribir mensajes de commit descriptivos siguiendo el estándar conventional commits para facilitar seguimiento y automatización.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Revisar frecuentemente las políticas de implementación REST para asegurar cumplimiento y actualización acorde con nuevas buenas prácticas.
+- Mantener estricta validación y sincronización del formato JSON para evitar errores de comunicación cliente-servidor.
+- Actualizar la documentación en Astro con cada nueva versión o cambio significativo del sistema para evitar desactualización.
+- Formular guías internas de nomenclatura para desarrolladores y revisores de código para mantener uniformidad.
+- Establecer normas claras para el uso de Git, incluyendo revisiones de pull requests y control de calidad del código basado en commits y ramas.
+
+:::tip
+Seguir estándares rigurosos garantiza un producto de calidad, facilita la colaboración entre equipos y mejora la mantenibilidad a largo plazo.
+:::

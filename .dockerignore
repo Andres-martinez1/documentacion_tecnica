@@ -1,0 +1,14 @@
+# Ignorar todos los node_modules en cualquier carpeta
+node_modules
+*/node_modules
+**/node_modules
+
+# Cache de pnpm
+.pnpm-store
+
+# Archivos del sistema
+.DS_Store
+npm-debug.log
+
+# Build outputs
+dist

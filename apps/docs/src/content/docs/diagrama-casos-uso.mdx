@@ -1,0 +1,105 @@
+---
+title: "Diagramas de Casos de Uso"
+description: "Documentación de los casos de uso para los roles Usuario y Administrador."
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Este documento describe los principales **casos de uso** para los roles de **Usuario** y **Administrador** en el sistema.  
+Cada rol tiene diferentes interacciones y permisos que determinan las acciones disponibles.
+
+---
+
+## Diagrama de Casos de Uso - Usuario
+
+El siguiente diagrama muestra los **casos de uso** del rol **Usuario**, quien puede interactuar con productos, entregas, movimientos y solicitudes según los permisos asignados.
+
+![Diagrama de casos de uso Usuario](../../assets/diUser.jpg)
+
+### Objetivo
+Permitir que el usuario realice consultas, registros y gestiones básicas de acuerdo a los permisos configurados.
+
+### Componentes
+
+<CardGrid stagger>
+  <Card title="Gestión de Productos" icon="box">
+    - Consultar productos registrados.
+  </Card>
+
+  <Card title="Gestión de Entregas" icon="truck">
+    - Registrar entregas realizadas.  
+    - Incluye registrar movimientos de entrada y salida.
+  </Card>
+
+  <Card title="Gestión de Movimientos" icon="arrows-left-right">
+    - Registrar movimiento de entrada.  
+    - Registrar movimiento de salida.
+  </Card>
+
+  <Card title="Gestión de Solicitudes" icon="file-text">
+    - Generar solicitud.  
+    - Consultar solicitudes.  
+    - Ver detalle de solicitud.
+  </Card>
+</CardGrid>
+
+---
+
+## Diagrama de Casos de Uso - Administrador
+
+El siguiente diagrama representa los **casos de uso del Administrador**, con funciones avanzadas para gestión de productos, inventario, solicitudes, entregas, movimientos y usuarios.
+
+![Diagrama de casos de uso Administrador](../../assets/diAdmin.jpg)
+
+### Objetivo
+Proporcionar al administrador control total sobre el sistema: gestión de inventario, usuarios, permisos, solicitudes y movimientos.
+
+### Componentes
+
+<CardGrid stagger>
+  <Card title="Gestión de Productos" icon="box">
+    - Registrar, consultar, editar y eliminar productos.  
+    - Gestionar categorías.
+  </Card>
+
+  <Card title="Gestión de Inventario" icon="layers">
+    - Consultar inventario.  
+    - Actualizar stock.
+  </Card>
+
+  <Card title="Gestión de Solicitudes" icon="file-text">
+    - Aprobar/Rechazar solicitudes.  
+    - Generar solicitudes.  
+    - Consultar solicitudes y ver su detalle.
+  </Card>
+
+  <Card title="Gestión de Entregas" icon="truck">
+    - Registrar entregas.  
+    - Asignar responsables.  
+    - Incluye movimientos de entrada y salida.
+  </Card>
+
+  <Card title="Gestión de Movimientos" icon="arrows-left-right">
+    - Registrar movimiento de entrada.  
+    - Registrar movimiento de salida.  
+    - Actualizar inventario con movimiento.
+  </Card>
+
+  <Card title="Gestión de Usuarios y Roles" icon="users">
+    - Registrar, editar y eliminar usuarios.  
+    - Asignar roles.  
+    - Gestionar permisos.
+  </Card>
+</CardGrid>
+
+---
+
+## Consideraciones Generales
+
+- El acceso a cada caso de uso depende de los **permisos asignados**.  
+- Algunos casos de uso incluyen a otros (por ejemplo, registrar entrega incluye registrar movimientos).  
+- Es importante mantener trazabilidad en todos los registros para efectos de auditoría.  
+
+:::tip
+La correcta asignación de permisos asegura que cada usuario o administrador solo realice las operaciones autorizadas.
+:::

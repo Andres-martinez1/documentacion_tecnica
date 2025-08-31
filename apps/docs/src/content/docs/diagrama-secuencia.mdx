@@ -1,0 +1,71 @@
+---
+title: "Diagrama de Secuencia - Flujo del Sistema"
+description: "Documentación del diagrama de secuencia que representa la interacción entre usuarios, frontend, backend y base de datos."
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+El siguiente diagrama describe la interacción entre los diferentes **actores** (Administrador, Usuario), la **aplicación frontend**, el **backend (API)** y la **base de datos** en los principales flujos del sistema.  
+
+![Diagrama de Secuencia](../../assets/diagramaSecuencia.jpg)
+
+## Objetivo
+
+Representar la dinámica del sistema en la ejecución de procesos clave, mostrando cómo se envían las solicitudes, cómo responde el backend y cómo se actualizan los datos en la base de datos.
+
+## Principales Flujos
+
+<CardGrid stagger>
+  <Card title="Configuración Inicial" icon="settings">
+    - Asignación de permisos al usuario.  
+    - Registro en la base de datos de roles y permisos.  
+    - Confirmación de permisos asignados.
+  </Card>
+
+  <Card title="Creación de Productos" icon="box">
+    - Creación de productos con nombre, categoría, stock y ubicación.  
+    - Inserción en base de datos (productos, categorías, inventario).  
+    - Confirmación del producto creado.
+  </Card>
+
+  <Card title="Flujo de Solicitud" icon="file-text">
+    - Generación de solicitud por parte del usuario.  
+    - Registro en tablas de solicitudes y detalle de solicitud.  
+    - Confirmación de solicitud registrada.
+  </Card>
+
+  <Card title="Aprobación de Solicitud" icon="check-circle">
+    - Revisión y aprobación de solicitudes.  
+    - Actualización del estado en base de datos.  
+    - Notificación al usuario.
+  </Card>
+
+  <Card title="Generación de Entrega" icon="truck">
+    - Registro de entrega y movimientos asociados.  
+    - Inserción en tablas de entrega y movimientos.  
+    - Confirmación y comprobante generado.
+  </Card>
+
+  <Card title="Actualización de Inventario" icon="database">
+    - Ajuste automático del stock tras la entrega.  
+    - Confirmación de actualización del inventario.  
+    - Notificación al usuario.
+  </Card>
+</CardGrid>
+
+## Consideraciones Técnicas
+
+- El **frontend** se comunica con el backend vía **endpoints REST (POST, PUT)**.  
+- El **backend** valida datos, ejecuta lógica de negocio y realiza operaciones `INSERT`/`UPDATE` en la base de datos.  
+- Cada flujo incluye confirmaciones para garantizar consistencia y trazabilidad.  
+- El inventario siempre se sincroniza después de confirmar una entrega.
+
+## Recomendaciones
+
+- Implementar **transacciones** en la base de datos para asegurar consistencia entre movimientos, entregas y stock.  
+- Registrar cada acción en **logs de auditoría** para rastrear operaciones críticas.  
+- Mantener actualizado el control de roles y permisos para evitar accesos indebidos.  
+
+:::tip
+Este diagrama es esencial para entender la secuencia exacta de pasos y asegurar que los flujos de negocio estén correctamente implementados.
+:::

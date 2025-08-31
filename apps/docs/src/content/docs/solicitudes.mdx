@@ -1,0 +1,94 @@
+---
+title: Gestión de Solicitudes
+description: Vista para consultar y administrar las solicitudes de materiales.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Solicitudes** permite al usuario consultar, registrar, editar y eliminar solicitudes de materiales generadas por los usuarios del sistema.
+
+## Objetivo
+
+Brindar una interfaz organizada y accesible para monitorear y controlar las solicitudes, facilitando su gestión eficiente en distintas etapas del flujo de trabajo.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Solicitudes" icon="rows-3">
+    Muestra una tabla con las solicitudes existentes. Columnas visibles:
+    - ID
+    - Fecha de la solicitud
+    - Estado (pendiente, aprobada, rechazada, etc.)
+    - Solicitante (nombre del usuario)
+    - # Detalles (cantidad de ítems)
+    - # Entregas (registros de entregas asociadas)
+
+    Incluye paginación y barra de búsqueda por nombre, estado o fecha.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite mostrar u ocultar columnas específicas de la tabla (ID, Fecha, Estado, Solicitante, Detalles, Entregas). Útil para personalizar la vista según el tipo de análisis deseado.
+  </Card>
+
+  <Card title=" Modal: Nueva Solicitud" icon="plus">
+    Botón "Nueva Solicitud" que abre un formulario emergente con:
+    - Campo de fecha (selector de calendario)
+    - Estado (select con valores como **Pendiente**, **Aprobada**)
+    - Selector de solicitante (usuario registrado)
+    
+    El formulario ofrece botones de **Cancelar** y **Crear** solicitud.
+  </Card>
+
+  <Card title="Modal: Editar Solicitud" icon="pencil">
+    Permite modificar una solicitud existente, accediendo desde el menú de acciones por fila. Se pueden editar los mismos campos de la creación.
+  </Card>
+
+  <Card title="Eliminar Solicitud" icon="trash">
+    Opción disponible en el menú de acciones. Se muestra un cuadro de confirmación antes de eliminar la solicitud de forma definitiva.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Solicitudes → Gestión de Solicitudes**.
+2. Puede:
+   - Buscar solicitudes existentes usando filtros.
+   - Crear una nueva solicitud con fecha, estado y solicitante.
+   - Editar o eliminar solicitudes desde las acciones por fila.
+   - Cambiar las columnas visibles de la tabla.
+3. Los datos de solicitudes se actualizan automáticamente al registrar, modificar o eliminar.
+
+
+:::tip
+Las solicitudes permiten registrar la intención de uso o entrega de materiales. Asegúrate de asociarlas correctamente a un usuario solicitante.
+:::
+
+
+
+## Consideraciones Técnicas
+
+- Implementada con **React** y estilos con **TailwindCSS**.
+- La tabla soporta filtros dinámicos, búsqueda en vivo y paginación.
+- El modal de creación y edición incluye validación de campos requeridos.
+- Cada solicitud puede estar vinculada a múltiples entregas o detalles.
+- Los cambios en las solicitudes se reflejan en los reportes y estadísticas.
+
+
+:::tip
+Esta vista es fundamental para controlar el flujo de materiales y garantizar trazabilidad desde la solicitud hasta la entrega final.
+:::
+
+
+
+## Recomendaciones de Uso
+
+- Mantén actualizada la lista de usuarios solicitantes.
+- No edites estados aprobados a menos que tengas autorización.
+- Revisa los detalles antes de eliminar solicitudes, ya que pueden tener entregas asociadas.
+- Utiliza el filtro de columnas para centrarte en los campos más importantes según el contexto operativo.
+
+
+
+:::tip
+Eliminar una solicitud con entregas relacionadas puede causar pérdida de trazabilidad. Confirma antes de proceder.
+:::

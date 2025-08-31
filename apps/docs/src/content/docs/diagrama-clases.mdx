@@ -1,0 +1,110 @@
+---
+title: "Diagrama de Clases"
+description: "Documentación con el diagrama de clases del sistema."
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+El siguiente diagrama representa la **estructura de clases** del sistema, sus atributos principales y relaciones entre entidades.  
+Este modelo permite comprender cómo se organiza la información y la lógica de negocio en la aplicación.
+
+![Diagrama de Clases](../../assets/diagramaClases.png)
+
+---
+
+## Objetivo
+
+Definir las entidades del sistema, sus atributos y cómo se relacionan entre sí para dar soporte a los procesos de **gestión de productos, inventario, usuarios, roles, solicitudes, entregas y movimientos**.
+
+---
+
+## Principales Clases
+
+<CardGrid stagger>
+  <Card title="Usuario" icon="user">
+    - id_usuario  
+    - nombre, apellido, email, contraseña  
+    - rol_id (relación con Rol)  
+    - Gestiona solicitudes, entregas y movimientos.  
+  </Card>
+
+  <Card title="Rol" icon="shield">
+    - id_rol  
+    - nombre, descripción  
+    - Se relaciona con permisos.  
+  </Card>
+
+  <Card title="Permiso" icon="lock">
+    - id_permiso  
+    - nombre, descripción  
+    - Permite definir accesos específicos.  
+  </Card>
+
+  <Card title="Producto" icon="box">
+    - id_producto  
+    - nombre, descripción, categoría, stock  
+    - Asociado a movimientos e inventario.  
+  </Card>
+
+  <Card title="Inventario" icon="layers">
+    - id_inventario  
+    - cantidad disponible  
+    - Relación con productos y movimientos.  
+  </Card>
+
+  <Card title="Solicitud" icon="file-text">
+    - id_solicitud  
+    - fecha, estado  
+    - Relación con usuario y detalle de solicitud.  
+  </Card>
+
+  <Card title="Entrega" icon="truck">
+    - id_entrega  
+    - fecha, responsable  
+    - Incluye movimientos de productos.  
+  </Card>
+
+  <Card title="Movimiento" icon="arrows-left-right">
+    - id_movimiento  
+    - tipo (entrada/salida), fecha  
+    - Relación con productos e inventario.  
+  </Card>
+
+  <Card title="Categoría" icon="tag">
+    - id_categoria  
+    - nombre, descripción  
+    - Agrupa productos.  
+  </Card>
+</CardGrid>
+
+---
+
+## Relaciones Destacadas
+
+1. **Usuario – Rol – Permiso**  
+   - Un usuario pertenece a un rol.  
+   - Un rol puede tener múltiples permisos.  
+
+2. **Producto – Inventario – Movimiento**  
+   - Un producto está vinculado al inventario.  
+   - Los movimientos (entrada/salida) actualizan el stock.  
+
+3. **Solicitud – DetalleSolicitud – Usuario**  
+   - Un usuario genera solicitudes.  
+   - Cada solicitud tiene un detalle asociado.  
+
+4. **Entrega – Movimiento – Responsable**  
+   - Las entregas registran qué productos entran o salen.  
+   - Están vinculadas a movimientos e inventario.  
+
+---
+
+## Consideraciones Técnicas
+
+- El modelo soporta el **control de permisos por rol**, garantizando seguridad en la gestión.  
+- La relación **Movimiento–Inventario** asegura la trazabilidad del stock.  
+- La gestión de solicitudes y entregas conecta las operaciones de usuarios y administradores.  
+
+:::tip
+Este diagrama de clases sirve como base para el **diseño de la base de datos** y la **implementación en código**.
+:::

@@ -1,0 +1,61 @@
+---
+title: Requisitos No Funcionales - Usabilidad
+description: Documentación técnica de los requisitos no funcionales específicos de usabilidad para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de usabilidad definen las características que aseguran una experiencia de usuario amigable, eficiente y coherente en el sistema, facilitando su adopción y uso efectivo.
+
+## Objetivo
+
+Garantizar que el sistema sea fácil de aprender y usar, con una interfaz clara, consistente y adaptable a diferentes dispositivos, proporcionando retroalimentación visual adecuada para mejorar la interacción del usuario.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                            | Prioridad |
+|--------|------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF06  | El tiempo de aprendizaje del sistema para un usuario con conocimientos básicos de informática deberá ser menor a 4 horas. | Esencial  |
+| RNF07  | La interfaz debe ser intuitiva, siguiendo patrones de diseño familiares, con iconografía clara y navegación consistente.  | Esencial  |
+| RNF08  | El sistema debe ser responsive, adaptándose automáticamente a diferentes tamaños de pantalla, desde 768px de ancho en adelante. | Esencial  |
+| RNF09  | Todas las acciones del usuario deben proporcionar retroalimentación inmediata mediante alertas, notificaciones o cambios visuales apropiados. | Esencial  |
+| RNF10  | Mantener una consistencia visual en color, tipografía y disposición de elementos en todos los módulos del sistema.         | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Rapidez de Aprendizaje" icon="clock">
+    - Diseñar interfaces sencillas y documentaciones claras para minimizar el tiempo necesario para que un usuario básico aprenda a usar el sistema.
+  </Card>
+
+  <Card title="Interfaz Intuitiva" icon="lightbulb-on">
+    - Aplicar patrones de diseño estándar y consistentes, utilizando iconos reconocibles y estructuras de navegación uniformes para facilitar la comprensión inmediata.
+  </Card>
+
+  <Card title="Diseño Responsive" icon="device-mobile">
+    - Implementar técnicas de diseño adaptable que aseguren funcionalidad y usabilidad plena en dispositivos con distintas resoluciones y tamaños, desde tablets hasta computadoras de escritorio.
+  </Card>
+
+  <Card title="Retroalimentación Visual" icon="bell">
+    - Proveer mensajes y señales visuales inmediatas para cada interacción del usuario, ya sean exitosas o erróneas, mejorando la claridad en las operaciones realizadas.
+  </Card>
+
+  <Card title="Consistencia Visual" icon="palette">
+    - Mantener un sistema unificado de colores, tipografías y disposición de elementos para que el usuario experimente una apariencia homogénea y predecible en todas las interfaces.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Invertir en capacitaciones breves y guías de uso para acelerar el proceso de aprendizaje.
+- Realizar pruebas de usabilidad con usuarios reales para detectar áreas de mejora en la intuitividad y feedback.
+- Priorizar el diseño móvil y adaptativo para asegurar accesibilidad desde diversos dispositivos.
+- Configurar alertas y notificaciones claras y contextuales para no saturar al usuario, pero mantenerlo informado.
+- Definir y respetar manuales de estilos y guías de diseño para mantener coherencia visual en el desarrollo.
+
+:::tip
+Un diseño centrado en la usabilidad mejora la satisfacción del usuario, reduce errores y fomenta la adopción efectiva del sistema.
+:::

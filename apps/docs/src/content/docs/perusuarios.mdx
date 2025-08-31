@@ -1,0 +1,91 @@
+---
+title: Gestión de Permisos
+description: Control de accesos y asignación de funcionalidades por rol en el sistema.
+---
+
+# Gestión de Permisos
+
+La gestión de permisos permite asignar o revocar accesos específicos a los roles del sistema.  
+Cada rol puede tener acceso a diferentes módulos y opciones, controlando así las acciones que puede realizar cada usuario según su perfil.
+
+## Asignación de permisos
+
+Para asignar permisos a un rol, primero debe seleccionarse el rol desde el panel de gestión.  
+Una vez seleccionado, se listarán todas las opciones disponibles en el sistema.
+
+Cada opción representa una funcionalidad o ruta específica que puede ser habilitada con permisos de:
+
+- **Ver**: permite visualizar la opción o módulo.
+- **Crear**: permite registrar nuevos elementos.
+- **Editar**: permite modificar elementos existentes.
+- **Eliminar**: permite borrar elementos.
+
+A continuación, el administrador puede marcar o desmarcar los permisos que desea asignar y luego guardar los cambios.
+
+## Vista de permisos asignados
+
+Al seleccionar un rol del sistema, se despliega automáticamente una tabla con los permisos actualmente asignados a dicho rol.  
+Estos permisos se organizan por módulo y opción, detallando qué acciones están permitidas.
+
+<table>
+  <thead>
+    <tr>
+      <th>Módulo</th>
+      <th>Opción</th>
+      <th>Ruta</th>
+      <th>Ver</th>
+      <th>Crear</th>
+      <th>Editar</th>
+      <th>Eliminar</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Home</td>
+      <td>Inicio</td>
+      <td>/home</td>
+      <td>✔</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Eliminar Opción</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>InicioDash</td>
+      <td>/InicioDash</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Eliminar Opción</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Inicio General</td>
+      <td>/</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Eliminar Opción</td>
+    </tr>
+  </tbody>
+</table>
+
+Cada fila muestra el estado de los permisos asociados:
+
+- **✔** indica que el permiso está asignado.
+- Las celdas vacías indican que el permiso no está habilitado.
+- La columna **Acciones** permite quitar una opción específica del rol seleccionado.
+
+:::note
+**Nota:** Las opciones mostradas dependen del rol activo y de las configuraciones establecidas en el sistema.
+:::
+
+## Consideraciones
+
+- Los cambios en los permisos aplican inmediatamente después de guardarlos.
+- Es posible que algunos módulos requieran permisos combinados para acceder completamente a sus funcionalidades.
+- Los usuarios deben cerrar sesión y volver a iniciar sesión para que los cambios se reflejen en su interfaz.

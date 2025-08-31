@@ -1,0 +1,206 @@
+---
+title: Gestión de Solicitudes
+description: Endpoints para la gestión de Solicitudes, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todas las solicitudes
+
+Este endpoint se utiliza para obtener la lista completa de solicitudes registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/solicitudes
+
+### Endpoint
+```bash
+GET http://localhost:3000/solicitudes
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "fechaSolicitud": "2025-08-06T00:00:00.000Z",
+    "idUsuarioSolicitante": {
+      "idUsuario": 5,
+      "nombre": "Juan Pérez"
+    },
+    "detalleSolicituds": [
+      {
+        "idDetalle": 1,
+        "producto": "Guantes",
+        "cantidad": 10
+      }
+    ],
+    "entregaMaterials": []
+  }
+]
+
+```
+---
+
+## Obtener un solicitud  por ID
+
+Consulta los datos de una solicitud específica a partir de su  `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/solicitud/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/solicitud/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "fechaSolicitud": "2025-08-06T00:00:00.000Z",
+  "idUsuarioSolicitante": {
+    "idUsuario": 5,
+    "nombre": "Juan Pérez"
+  },
+  "detalleSolicituds": [
+    {
+      "idDetalle": 1,
+      "producto": "Guantes",
+      "cantidad": 10
+    }
+  ],
+  "entregaMaterials": []
+}
+```
+
+---
+
+## Crear nueva solicitud
+
+Este endpoint permite registrar un nueva solicitud en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/solicitud
+
+### Endpoint
+```bash
+POST http://localhost:3000/solicitud
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "fechaSolicitud": "2025-08-06",
+  "idUsuarioSolicitante": 5
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "fechaSolicitud": "2025-08-06T00:00:00.000Z",
+  "idUsuarioSolicitante": {
+    "idUsuario": 5,
+    "nombre": "Juan Pérez"
+  },
+  "detalleSolicituds": [],
+  "entregaMaterials": []
+}
+```
+---
+
+## Actualizar solicitud existente
+
+Permite modificar la información de una solicitud ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/solicitud/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/solicitud/2
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "fechaSolicitud": "2025-08-07"
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "fechaSolicitud": "2025-08-07T00:00:00.000Z",
+  "idUsuarioSolicitante": {
+    "idUsuario": 5,
+    "nombre": "Juan Pérez"
+  }
+}
+```
+
+---
+
+## Eliminar solicitud
+
+Elimina una solicitud del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/solicitud/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/solicitud/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Solicitud eliminada correctamente"
+}
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/solicitudes/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/solicitudes/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 7,
+    "nombre": "Laura Gómez",
+    "email": "laura@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

@@ -1,0 +1,60 @@
+---
+title: Requisitos No Funcionales - Tecnologías Backend
+description: Documentación técnica de los requisitos no funcionales específicos sobre las tecnologías backend utilizadas en el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Estos requisitos definen el stack tecnológico y las herramientas seleccionadas para el desarrollo del backend del sistema, asegurando escalabilidad, mantenibilidad, seguridad y eficiencia en la gestión de datos y comunicaciones.
+
+## Objetivo
+
+Garantizar que el backend esté construido sobre tecnologías robustas y modernas que faciliten la evolución del sistema, la integración segura y la administración eficiente de datos y funcionalidades.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                                           | Prioridad |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF36  | Desarrollar la API utilizando NestJS 11.1.3 con TypeScript 5.8.3 para una arquitectura escalable y mantenible.                                        | Esencial  |
+| RNF37  | Utilizar TypeORM 0.3.24 para mapeo objeto-relacional con PostgreSQL, empleando decoradores de TypeScript y migraciones versionadas.                    | Esencial  |
+| RNF38  | Implementar autenticación segura usando Passport JWT 4.0.1 junto con NestJS JWT 11.0.0 para manejo de tokens seguros almacenados en cookies HttpOnly. | Esencial  |
+| RNF39  | Usar Class Validator 0.14.2 y Class Transformer 0.5.1 para validación automática de DTOs y transformación de datos en el backend.                      | Esencial  |
+| RNF40  | Implementar comunicaciones por correo electrónico con NestJS Mailer 2.0.2 y Nodemailer 7.0.4 para envío de notificaciones y alertas.                   | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="NestJS 11.1.3 + TypeScript 5.8.3" icon="node-js">
+    - Emplear NestJS como framework principal para construir APIs REST escalables, combinando la robustez y seguridad de TypeScript para un desarrollo mantenible y modular.
+  </Card>
+
+  <Card title="TypeORM 0.3.24 con PostgreSQL" icon="database">
+    - Utilizar TypeORM para el mapeo objeto-relacional, aprovechando decoradores en TypeScript para definir entidades y relaciones, y migraciones versionadas para gestionar cambios en el esquema de la base de datos PostgreSQL.
+  </Card>
+
+  <Card title="Autenticación con Passport JWT y NestJS JWT" icon="shield-alt">
+    - Integrar Passport JWT junto con NestJS JWT para manejar tokens de autenticación seguros, almacenados en cookies con atributos HttpOnly para proteger contra ataques XSS y CSRF.
+  </Card>
+
+  <Card title="Validación y Transformación de Datos" icon="clipboard-check">
+    - Implementar Class Validator y Class Transformer para validar automáticamente los DTOs entrantes y transformar datos, facilitando el manejo seguro y limpio de la información recibida y enviada por el API.
+  </Card>
+
+  <Card title="Envío de Correos con NestJS Mailer y Nodemailer" icon="envelope">
+    - Incorporar NestJS Mailer junto con Nodemailer para gestionar el envío de notificaciones y alertas por correo electrónico, asegurando comunicación efectiva con los usuarios.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Mantener actualizadas las dependencias y verificar compatibilidades para beneficiarse de mejoras y parches de seguridad.
+- Diseñar la arquitectura modular del backend para facilitar pruebas, mantenimiento y escalabilidad.
+- Configurar adecuadamente las cookies de autenticación para maximizar la seguridad y minimizar vulnerabilidades.
+- Definir DTOs claros y completas reglas de validación para evitar datos erróneos o maliciosos.
+- Configurar y monitorizar los servicios de correo para asegurar entrega efectiva y manejo adecuado de fallos en envíos.
+
+:::tip
+Adoptar y mantener un stack backend moderno y seguro es fundamental para la estabilidad, seguridad y escalabilidad del sistema a largo plazo.
+:::

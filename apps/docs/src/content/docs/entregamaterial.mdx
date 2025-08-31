@@ -1,0 +1,82 @@
+---
+title: Entrega de Material
+description: Vista para registrar y gestionar las entregas de materiales asociadas a fichas y solicitudes específicas.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Entrega de Material** permite al usuario visualizar, registrar, editar y eliminar entregas asociadas a solicitudes de materiales, fichas de formación y responsables.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Entregas" icon="rows-3">
+    Muestra las entregas registradas. Columnas visibles:
+    - ID
+    - Fecha de entrega
+    - Observaciones
+    - Ficha asociada
+    - Solicitud vinculada
+    - Responsable
+    - Acciones (Editar / Eliminar)
+
+    Incluye buscador por nombre de ficha, solicitud o responsable.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar columnas como ID, Fecha, Observaciones, Ficha, Solicitud o Responsable. Útil para personalizar la visualización de la tabla según el rol del usuario.
+  </Card>
+
+  <Card title="Formulario: Nueva Entrega" icon="plus">
+    Abre un formulario para registrar una nueva entrega:
+    - Fecha de entrega (campo de fecha)
+    - Observaciones (campo de texto)
+    - Selector de Ficha con botón **[…]** para crear una ficha rápidamente
+    - Selector de Solicitud con botón **[…]** para asociar a una solicitud existente o nueva
+    - Selector de Responsable con botón **[…]** para registrar uno nuevo si es necesario
+    - Botones **Cancelar** y **Registrar entrega**
+  </Card>
+
+  <Card title="Editar Entrega" icon="pencil">
+    Desde el menú de acciones se puede modificar la fecha, observaciones, ficha asociada, solicitud o responsable de la entrega.
+  </Card>
+
+  <Card title="Eliminar Entrega" icon="trash">
+    Opción para eliminar una entrega con confirmación previa. Es recomendable validar si esa entrega ya tiene productos entregados antes de eliminar.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario visualiza todas las entregas registradas en una tabla interactiva.
+2. Puede:
+   - Buscar por ficha, solicitud o responsable.
+   - Crear una nueva entrega desde el botón **Nueva Entrega**.
+   - Editar o eliminar entregas existentes desde las acciones.
+   - Controlar las columnas visibles según su necesidad.
+3. Los botones **[…]** al lado de los selects permiten crear fichas, solicitudes o responsables rápidamente sin salir de la vista.
+
+:::tip[color=purple]
+Los botones **[…]** facilitan el flujo al permitir registrar nuevos elementos sin perder el contexto actual.
+:::
+
+## Consideraciones Técnicas
+
+- Implementado con **React + TailwindCSS**, integrado con sistema de gestión y trazabilidad de inventarios.
+- La tabla permite búsqueda en vivo y filtrado por campos clave.
+- La vista está conectada a una API con endpoints para CRUD de entregas.
+- La creación de entidades relacionadas se puede hacer inline o mediante modal embebido.
+
+:::info[color=purple]
+Cada entrega se vincula a una ficha y solicitud específica, lo que garantiza trazabilidad total sobre el proceso de entrega de materiales.
+:::
+
+## Recomendaciones
+
+- Valida que la ficha, solicitud y responsable estén correctamente registrados antes de asociarlos.
+- Evita eliminar entregas si ya están reportadas en informes o vinculadas a materiales entregados.
+- Utiliza los botones de creación rápida solo si la información requerida no existe.
+
+:::caution[color=purple]
+Eliminar una entrega afecta la trazabilidad del inventario. Asegúrate de revisar su estado antes de proceder.
+:::

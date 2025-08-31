@@ -1,0 +1,185 @@
+---
+title: Gestión de Titulados
+description: Endpoints para la gestión de titulados, incluyendo creación, actualización, eliminación, consultas por ID y autenticación de usuario.
+---
+
+## Listar todos los titulados
+
+Este endpoint se utiliza para obtener la lista completa de titulados registrados en el sistema.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/titulados`
+
+### Endpoint
+```bash
+GET http://localhost:3000/titulados
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "María Pérez",
+    "documento": "1234567890",
+    "ficha": "2548976"
+  },
+  {
+    "id": 2,
+    "nombre": "Carlos López",
+    "documento": "9876543210",
+    "ficha": "2548976"
+  }
+]
+```
+
+---
+
+## Obtener un Titulado por ID
+
+Consulta los datos de un Titulado específica a partir de su  `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/titulados/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/titulados/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "María Pérez",
+  "documento": "1234567890",
+  "ficha": "2548976"
+}
+```
+
+## Crear nuevo Titulado
+
+Este endpoint permite registrar un nuevo Titulado en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/titulados
+
+### Endpoint
+```bash
+POST http://localhost:3000/titulados
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Ana Torres",
+  "documento": "1122334455",
+  "ficha": "2589631"
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Ana Torres",
+  "documento": "1122334455",
+  "ficha": "2589631"
+}
+```
+---
+
+## Actualizar titulado  existente
+
+Permite modificar la información de un titulado  ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/titulados/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/titulados/2
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Carlos Andrés López",
+  "documento": "9876543210",
+  "ficha": "2548976"
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Carlos Andrés López",
+  "documento": "9876543210",
+  "ficha": "2548976"
+}
+```
+
+---
+
+## Eliminar titulado
+
+Elimina un titulado del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/titulados/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/titulados/1
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "titulado eliminado correctamente"
+}
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/titulados/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/titulados/usuario/perfil
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 10,
+    "nombre": "Juan Rodríguez",
+    "email": "juan@sena.edu.co"
+  }
+}
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

@@ -1,0 +1,99 @@
+---
+title: Gestión de Categorías de Productos
+description: Vista para consultar, crear, editar y eliminar categorías del inventario.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Categorías de Productos** permite al usuario consultar todas las categorías registradas en el sistema, así como gestionarlas mediante creación, edición y eliminación. Esta funcionalidad es fundamental para garantizar una correcta organización de los productos del inventario.
+
+## Objetivo
+
+Ofrecer una interfaz clara, eficiente y segura para organizar, visualizar y mantener actualizadas las categorías de productos utilizadas en el sistema.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Categorías" icon="rows-3">
+    Presenta todas las categorías disponibles en el sistema, incluyendo columnas como:
+    - ID de la categoría
+    - Nombre de la categoría
+    - Código UNSPSC
+    - Cantidad de productos asociados
+
+    La tabla es interactiva, con opciones para ordenar, filtrar y navegar por páginas de resultados. Se incluye un buscador integrado que permite localizar categorías rápidamente por nombre o código UNSPSC.
+  </Card>
+
+  <Card title="Selector de Columnas" icon="panel-left">
+    Permite al usuario personalizar la vista de la tabla mostrando u ocultando columnas específicas según su preferencia.  
+    Esta funcionalidad mejora la experiencia de usuario y permite adaptar la interfaz a distintos perfiles de uso.
+  </Card>
+
+  <Card title="Modal: Crear Categoría" icon="plus">
+    El botón **"Nueva Categoría"** abre un formulario emergente con los campos necesarios para crear una nueva categoría:
+    - Nombre de la categoría (**requerido**)
+    - Código UNSPSC (**opcional**)
+
+    Incluye botones de acción:
+    - **Cancelar**: cierra el modal sin guardar cambios
+    - **Crear**: valida y envía la información al backend vía POST
+  </Card>
+
+  <Card title="Modal: Editar Categoría" icon="pencil">
+    Disponible desde el botón de acciones de cada fila. Abre un formulario precargado con los datos actuales de la categoría para su edición.  
+    El usuario puede actualizar:
+    - El nombre de la categoría
+    - El código UNSPSC
+
+    Al confirmar, se realiza una petición PUT al servidor con los cambios.
+  </Card>
+
+  <Card title="Eliminar Categoría" icon="trash">
+    El menú de acciones también permite eliminar categorías.  
+    Antes de confirmar la eliminación, el sistema muestra un diálogo de advertencia para evitar eliminaciones accidentales.
+
+    La eliminación se realiza mediante una petición DELETE al backend. Si la categoría está en uso por productos, la acción es bloqueada o se muestra una advertencia al usuario.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede a la vista desde el menú principal de navegación.
+2. Se carga la tabla con todas las categorías disponibles.
+3. Desde esta vista puede realizar las siguientes acciones:
+   - Buscar por nombre o código UNSPSC.
+   - Crear una nueva categoría desde el botón **"Nueva Categoría"**.
+   - Editar una categoría seleccionada desde el menú de acciones.
+   - Eliminar una categoría (si no está en uso).
+   - Personalizar qué columnas desea visualizar en la tabla.
+
+## Consideraciones Técnicas
+
+- **Frontend**: Implementado con **React**, **TailwindCSS** y **Hero UI**.
+- **Backend**: Comunicación mediante **API REST** (GET, POST, PUT, DELETE).
+- **Código UNSPSC**: Campo opcional que sigue el estándar internacional de clasificación.
+- **Relaciones**:
+  - Una categoría puede estar asociada a múltiples productos.
+  - Antes de eliminar una categoría, se verifica si tiene productos asociados.
+- **Rendimiento**: La tabla utiliza paginación y búsqueda local para mejorar el desempeño con grandes volúmenes de datos.
+
+:::tip
+Después de cualquier acción (crear, editar o eliminar), la tabla se actualiza automáticamente mediante una llamada a la API, sin necesidad de recargar la página.
+:::
+
+## Validaciones
+
+- El **nombre de la categoría** es obligatorio.
+- El **código UNSPSC** es validado si se proporciona (formato numérico de 8 dígitos).
+- No se permite la creación de categorías duplicadas por nombre.
+
+## Recomendaciones de Uso
+
+- Revisa si una categoría está asociada a productos antes de intentar eliminarla.
+- Usa códigos UNSPSC oficiales para mejorar la interoperabilidad con sistemas externos.
+- Ajusta las columnas visibles para adaptarlas al flujo de trabajo.
+- Utiliza el buscador integrado especialmente cuando se gestionan decenas o cientos de categorías.
+
+:::info
+Este módulo forma parte del sistema de trazabilidad de inventario del software **INNOVASOFT** y permite mantener la organización y clasificación precisa de los productos almacenados.
+:::

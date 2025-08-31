@@ -1,0 +1,197 @@
+---
+title: Gestión de Centros de Formación  
+description: Endpoints para la gestión de centros de formación, incluyendo creación, actualización, obtención y eliminación.  
+---
+
+## Listar centros de formación
+
+Este endpoint se utiliza para obtener la lista de todos los centros de formación registrados en el sistema.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/centro-formacion`
+
+### Endpoint
+```bash
+GET http://localhost:3000/centro-formacion
+```
+
+### Ejemplo de respuesta
+
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Centro Agroindustrial",
+    "ubicacion": "Calle 10 #15-20",
+    "telefono": "3216549870",
+    "email": "agro@sena.edu.co",
+    "idMunicipio": {
+      "id": 5
+    }
+  },
+  {
+    "id": 2,
+    "nombre": "Centro de Diseño",
+    "ubicacion": "Carrera 5 #12-45",
+    "telefono": "3102589631",
+    "email": "diseno@sena.edu.co",
+    "idMunicipio": {
+      "id": 8
+    }
+  }
+]
+
+
+```
+
+---
+
+## Obtener un centro de formación por ID
+
+Este endpoint permite obtener los datos de un centro de formación específico usando su `id`.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/centro-formacion/:id`
+
+### Endpoint
+```bash
+GET  http://localhost:3000/centro-formacion/1
+
+```
+
+### Ejemplo de respuesta
+
+```json
+{
+  "id": 1,
+  "nombre": "Centro Agroindustrial",
+  "ubicacion": "Calle 10 #15-20",
+  "telefono": "3216549870",
+  "email": "agro@sena.edu.co",
+  "idMunicipio": {
+    "id": 5
+  }
+}
+
+
+```
+
+---
+
+## Crear centro de formación
+
+Este endpoint permite registrar un nuevo centro de formación enviando los datos necesarios en formato JSON.
+
+
+**Método:** `POST`  
+**URL:** `http://localhost:3000/centro-formacion`
+
+### Endpoint
+```bash
+POST  http://localhost:3000/centro-formacion
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Centro Tecnológico del Café",
+  "ubicacion": "Km 3 vía al norte",
+  "telefono": "3124567890",
+  "email": "cafe@sena.edu.co",
+  "idMunicipio": 12
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Centro Tecnológico del Café",
+  "ubicacion": "Km 3 vía al norte",
+  "telefono": "3124567890",
+  "email": "cafe@sena.edu.co",
+  "idMunicipio": {
+    "id": 12
+  }
+}
+
+```
+
+---
+
+## Actualizar centro de formación
+
+Este endpoint actualiza los datos de un centro de formación existente. 
+
+**Método:** `PUT`  
+**URL:** `http://localhost:3000/centro-formacion/:id`
+
+### Endpoint
+```bash
+PUT http://localhost:3000/centro-formacion/3
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Centro Tecnológico del Café Actualizado",
+  "ubicacion": "Km 4 vía al sur",
+  "telefono": "3139876543",
+  "email": "cafeactualizado@sena.edu.co",
+  "idMunicipio": 12
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Centro Tecnológico del Café Actualizado",
+  "ubicacion": "Km 4 vía al sur",
+  "telefono": "3139876543",
+  "email": "cafeactualizado@sena.edu.co",
+  "idMunicipio": {
+    "id": 12
+  }
+}
+
+
+```
+
+---
+
+## Eliminar centro de formación
+
+Este endpoint elimina un centro de formación del sistema usando su`:id`.
+
+**Método:** `DELETE`  
+**URL:** `http://localhost:3000/centro-formacion/:id`
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/centro-formacion/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Centro de formación eliminado correctamente"
+}
+
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

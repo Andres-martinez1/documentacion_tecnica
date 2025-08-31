@@ -1,0 +1,81 @@
+---
+title: Estadísticas de Sitios
+description: Vista para visualizar gráficas sobre el estado y distribución de sitios activos e inactivos.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Estadísticas de Sitios
+
+La **Vista de Estadísticas de Sitios** proporciona un análisis gráfico del estado de los sitios registrados en el sistema. Su propósito es facilitar la supervisión del estado operativo de cada sitio.
+
+---
+
+## Objetivo
+
+Permitir una visualización clara de la distribución entre sitios activos e inactivos, ayudando a identificar la disponibilidad operativa general del sistema.
+
+---
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+
+  <Card title="Sitios Activos vs Inactivos" icon="bar-chart">
+    Muestra una gráfica de barras que compara la cantidad de sitios activos con los inactivos. Esta comparación permite visualizar cuántos sitios están en funcionamiento actualmente.
+  </Card>
+
+  <Card title="Distribución de Sitios (%)" icon="pie-chart">
+    Presenta una gráfica de tipo pastel que indica el porcentaje de sitios activos e inactivos respecto al total. Ideal para análisis porcentual rápido.
+  </Card>
+
+</CardGrid>
+
+---
+
+## Flujo de Uso
+
+1. El usuario accede a la opción **Estadísticas > Sitios** desde el menú lateral.
+2. Se cargan automáticamente dos gráficas:
+   - Sitios Activos vs Inactivos (barra).
+   - Distribución de Sitios en porcentaje (pastel).
+3. El usuario puede revisar visualmente la proporción de sitios activos e inactivos.
+4. La vista se actualiza con los datos reales del sistema.
+
+---
+
+## Consideraciones Técnicas
+
+- Las gráficas son generadas utilizando **Chart.js**.
+- Se utilizan endpoints `GET` que entregan datos agregados desde la base de datos de sitios.
+- El frontend está construido con **React**, **Heroicons** y **TailwindCSS**.
+- La interfaz es **responsive**, diseñada para adaptarse a diferentes dispositivos.
+
+---
+
+## Recomendaciones de uso
+
+- Consultar periódicamente para verificar el estado general de los sitios.
+- Usar la información para detectar caídas o problemas de operación.
+- Complementar con filtros por región, categoría o centro de formación si aplica.
+
+---
+
+## Capturas referenciales
+
+:::gallery
+
+![Vista de estadísticas de sitios](/uploads/a9b79157-ea50-445f-bd29-0d1c2b4aa9cd.png)
+_Gráficas de comparación de sitios activos/inactivos y su distribución porcentual._
+
+:::
+
+---
+
+## Consideraciones Finales
+
+Esta vista tiene como propósito principal ayudar a la supervisión del estado de los sitios. Provee una visión clara y rápida de la operatividad del sistema, permitiendo una acción oportuna ante cualquier irregularidad.
+
+::tip
+Se recomienda usar esta vista junto con alertas automáticas por cambio de estado de sitio.
+::

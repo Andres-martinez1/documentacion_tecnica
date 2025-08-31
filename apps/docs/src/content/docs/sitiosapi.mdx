@@ -1,0 +1,205 @@
+---
+title: Gestión de sitios
+description: Endpoints para la gestión de sitios, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todos los sitios
+
+Este endpoint se utiliza para obtener la lista completa de sitios registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sitio
+
+### Endpoint
+```bash
+GET http://localhost:3000/sitio
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Bodega Central",
+    "estado": "activo"
+  },
+  {
+    "id": 2,
+    "nombre": "Laboratorio 1",
+    "estado": "inactivo"
+  }
+]
+```
+---
+
+## Obtener un sitio por ID
+
+Consulta los datos de un sitio específica a partir de su  `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sitio/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/sitio/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Bodega Central",
+  "estado": "activo"
+}
+```
+---
+
+## Obtener estadísticas de sitios por estado
+
+Este endpoint permite obtener la cantidad de sitios agrupados por estado (ej. activos/inactivos).
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sitio/estadisticas/por-estado
+
+### Endpoint
+```bash
+GET http://localhost:3000/sitio/estadisticas/por-estado
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "activo": 4,
+  "inactivo": 2
+}
+
+```
+
+---
+
+## Crear nuevo sitio
+
+Este endpoint permite registrar un nuevo sitio en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/sitio
+
+### Endpoint
+```bash
+POST http://localhost:3000/sitio
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Aula 202",
+  "estado": "activo",
+  "tipoSitioId": 3
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 5,
+  "nombre": "Aula 202",
+  "estado": "activo",
+  "tipoSitioId": 3
+}
+```
+---
+
+## Actualizar sitio existente
+
+Permite modificar la información de un sitio ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/sitio/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/sitio/2
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Bodega Norte",
+  "estado": "activo"
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Bodega Norte",
+  "estado": "activo"
+}
+```
+
+---
+
+## Eliminar sitio
+
+Elimina un sitio del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/sitio/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/sitio/1
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Sitio eliminado correctamente"
+}
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/sitio/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/sitio/usuario/perfil
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 12,
+    "nombre": "Pedro Méndez",
+    "email": "pedro@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

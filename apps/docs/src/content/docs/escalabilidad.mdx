@@ -1,0 +1,61 @@
+---
+title: Requisitos No Funcionales - Escalabilidad
+description: Documentación técnica de los requisitos no funcionales específicos de escalabilidad para el sistema, centrados en arquitectura modular, inyección de dependencias y configuración por entornos.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de escalabilidad aseguran que el sistema pueda crecer y adaptarse mediante una arquitectura clara, modular y gestionable, facilitando su mantenimiento, extensión y configuración en distintos ambientes.
+
+## Objetivo
+
+Garantizar que la aplicación esté estructurada en capas bien definidas, aproveche la inyección de dependencias para mayor flexibilidad y soporte configuración diferenciada para entornos de desarrollo, testing y producción, facilitando la escalabilidad y mantenibilidad.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                  | Prioridad |
+|--------|------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF46  | Implementar una arquitectura por capas que separe claramente presentación (controllers), lógica de negocio (services) y acceso a datos (repositories). | Esencial  |
+| RNF47  | Utilizar el sistema de inyección de dependencias de NestJS para facilitar testing, extensibilidad y modularidad de componentes. | Esencial  |
+| RNF48  | Gestionar la configuración separando ambientes de desarrollo, testing y producción mediante el uso del ConfigModule de NestJS y variables de entorno.  | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Arquitectura por Capas" icon="layer-group">
+    - Separar responsabilidades en capas definidas:
+      - *Controllers:* encargados de manejar las rutas y solicitudes entrantes.
+      - *Services:* contienen la lógica de negocio y reglas de funcionamiento del sistema.
+      - *Repositories:* gestionan el acceso y manipulación directa de los datos en la base de datos.
+    - Esta separación evita código espagueti, facilita pruebas unitarias y simplifica la gestión de cambios.
+  </Card>
+
+  <Card title="Inyección de Dependencias en NestJS" icon="cubes">
+    - Aprovechar el sistema de inyección de dependencias nativo de NestJS para:
+      - Desacoplar componentes y facilitar su reutilización.
+      - Facilitar la implementación de testing (mocks y stubs).
+      - Permitir extensión y modificaciones sin alterar código base.
+  </Card>
+
+  <Card title="Configuración por Entornos con ConfigModule" icon="cog">
+    - Usar el módulo ConfigModule de NestJS junto con archivos de variables de entorno (.env):
+      - Permitir separar las configuraciones para desarrollo, pruebas y producción.
+      - Facilitar el despliegue en múltiples ambientes sin modificar código.
+      - Mantener seguras las credenciales y parámetros sensibles.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Diseñar siempre el sistema con una clara separación de capas y responsabilidades.
+- Registrar y documentar en los módulos las dependencias que deben inyectarse para mejorar la claridad.
+- Mantener archivos .env específicos para cada entorno y evitar versionarlos en repositorios públicos.
+- Utilizar herramientas de gestión y validación de variables de entorno para prevenir errores en despliegue.
+- Implementar pruebas unitarias y de integración aprovechando la arquitectura desacoplada y la inyección de dependencias.
+
+:::tip
+Una arquitectura bien definida combinada con una configuración adecuada y uso de inyección de dependencias es clave para lograr sistemas escalables, mantenibles y fáciles de extender.
+:::

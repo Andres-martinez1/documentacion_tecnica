@@ -1,0 +1,71 @@
+---
+title: Carga del Entorno del Usuario Autenticado
+description: Proceso posterior al login donde se configura el acceso y vista del usuario según sus permisos y rol.
+---
+
+# Carga del Entorno del Usuario Autenticado
+
+Después de iniciar sesión con éxito, el sistema activa una serie de procesos que configuran el entorno del usuario. Esta carga personalizada garantiza que cada persona vea únicamente lo que le corresponde según su rol y permisos asignados.
+
+---
+
+## ¿Qué sucede en esta fase?
+
+Algunos de los aspectos clave que se configuran son:
+
+- **Identificación del rol del usuario**: determina si es administrador, responsable de bodega, instructor, entre otros.
+- **Lectura de datos asociados**: incluye información como sede, área, y ficha de formación.
+- **Carga de permisos específicos**: se consultan en la base de datos para limitar o habilitar accesos.
+- **Configuración de navegación**: se ocultan botones, rutas y componentes que no son relevantes para ese perfil.
+- **Redirección inicial**: el usuario es enviado al módulo base que le corresponde.
+
+:::tip
+Esta configuración ocurre automáticamente en segundo plano tras el login. El usuario no necesita hacer nada más.
+:::
+
+---
+
+## Ventajas del proceso de carga personalizada
+
+Este procedimiento aporta mejoras significativas en seguridad y experiencia de usuario:
+
+- **Seguridad**: se previene el acceso no autorizado a secciones del sistema.
+- **Eficiencia**: el usuario accede directamente a su espacio de trabajo.
+- **Interfaz adaptada**: se muestra una UI limpia y orientada a las funciones necesarias para su rol.
+
+:::tip
+Un entorno bien segmentado mejora el rendimiento del sistema y reduce errores humanos, ya que elimina accesos innecesarios.
+:::
+
+---
+
+## Flujo general del proceso
+
+1. El usuario se autentica correctamente.
+2. Se realiza una consulta a la base de datos para obtener:
+   - Rol principal.
+   - Entidades asociadas (área, ficha, sede).
+   - Permisos y accesos asignados.
+3. Se actualiza la interfaz ocultando o mostrando componentes.
+4. El sistema redirige automáticamente al módulo inicial del usuario.
+
+:::tip
+Este proceso también puede incluir la carga de configuraciones visuales o preferencias guardadas por el usuario.
+:::
+
+---
+
+## Vista siguiente: Dashboard
+
+Después de configurar el entorno, el sistema redirige al usuario hacia el **[Dashboard General](./dashboard.md)**.  
+Desde allí podrá visualizar:
+
+- Métricas principales del sistema.
+- Accesos rápidos a funciones frecuentes.
+- Estado de solicitudes, entregas y materiales.
+
+---
+
+:::info
+El entorno personalizado no solo facilita el trabajo del usuario, sino que es clave para garantizar una operación segura y eficiente en todo el sistema.
+:::

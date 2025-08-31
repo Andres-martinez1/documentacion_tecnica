@@ -1,0 +1,66 @@
+---
+title: Requisitos No Funcionales - Seguridad
+description: Documentación técnica de los requisitos no funcionales específicos de seguridad para el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Los requisitos no funcionales de seguridad establecen los criterios y mecanismos necesarios para proteger la información y garantizar un acceso controlado y seguro al sistema, evitando vulnerabilidades y ataques comunes.
+
+## Objetivo
+
+Implementar controles y prácticas de seguridad robustas que aseguren la confidencialidad, integridad y disponibilidad de los datos, así como la protección contra accesos no autorizados y ataques maliciosos.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                     | Prioridad |
+|--------|---------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF16  | Implementar autenticación mediante JWT almacenados en cookies HttpOnly, Secure y SameSite para prevenir ataques XSS y CSRF.     | Esencial  |
+| RNF17  | Almacenar todas las contraseñas encriptadas usando BCrypt con un factor de salt mínimo de 12 rounds.                           | Esencial  |
+| RNF18  | Controlar el acceso administrativo restringiendo la creación, edición y eliminación de usuarios, roles y permisos solo a administradores. | Esencial  |
+| RNF19  | Implementar un sistema granular de roles y permisos que restrinja el acceso a funcionalidades según perfil del usuario autenticado. | Esencial  |
+| RNF20  | Validar todos los datos de entrada en frontend y backend para prevenir inyecciones SQL, XSS y otros ataques de seguridad.       | Esencial  |
+| RNF21  | Configurar sesiones seguras con tiempo de expiración configurable y cierre automático por inactividad prolongada.             | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="Autenticación Segura" icon="lock">
+    - Emplear JSON Web Tokens (JWT) almacenados en cookies con atributos HttpOnly, Secure y SameSite para proteger contra ataques Cross-Site Scripting (XSS) y Cross-Site Request Forgery (CSRF).
+  </Card>
+
+  <Card title="Encriptación de Contraseñas" icon="key">
+    - Usar BCrypt con un mínimo de 12 rounds de sal para el hash de contraseñas, garantizando la robustez contra ataques de fuerza bruta y rainbow tables.
+  </Card>
+
+  <Card title="Control de Acceso Administrativo" icon="user-shield">
+    - Limitar permisos críticos exclusivamente a usuarios con rol administrativo para prevenir modificaciones no autorizadas en usuarios, roles y permisos.
+  </Card>
+
+  <Card title="Control de Acceso por Roles" icon="users-cog">
+    - Implementar un sistema granular de autorización basado en roles y permisos que regule el acceso a funcionalidades específicas del sistema según perfil del usuario.
+  </Card>
+
+  <Card title="Validación de Datos" icon="shield-alt">
+    - Realizar validaciones exhaustivas en frontend y backend para impedir inyecciones SQL, XSS, y otros ataques, utilizando listas blancas y codificación adecuada de entradas.
+  </Card>
+
+  <Card title="Sesiones Seguras" icon="clock">
+    - Configurar tiempos de expiración de sesión y mecanismos de cierre automático tras periodos de inactividad para proteger cuentas y recursos sensibles.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Auditar periódicamente las políticas y configuraciones de seguridad para adherirse a las mejores prácticas y normativas vigentes.
+- Implementar pruebas de penetración y escaneo de vulnerabilidades para identificar y mitigar riesgos.
+- Educar a los usuarios y administradores sobre la importancia de la seguridad, contraseñas fuertes y manejo adecuado de sus credenciales.
+- Mantener actualizada la infraestructura y dependencias para protegerse contra vulnerabilidades conocidas.
+- Documentar y monitorear los accesos y actividades críticas para detección temprana de comportamientos anómalos.
+
+:::tip
+La seguridad es un aspecto crítico que debe ser revisado y fortalecido continuamente para asegurar la protección y confianza en el sistema.
+:::

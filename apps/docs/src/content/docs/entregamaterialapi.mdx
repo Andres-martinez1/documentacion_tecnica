@@ -1,0 +1,172 @@
+---
+title: Gestión de Entregas de Material  
+description: Endpoints para la gestión de entregas de material, incluyendo creación, actualización, obtención y eliminación.  
+---
+
+## Listar entregas de material
+
+Este endpoint se utiliza para obtener la lista de todas las entregas de material registradas en el sistema.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/entrega-material
+
+### Endpoint
+```bash
+GET http://localhost:3000/entrega-material
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "cantidad": 5,
+    "fechaEntrega": "2025-07-26T15:32:45.000Z",
+    "idInventario": { "id": 10, "producto": "Papel Bond" },
+    "idSolicitud": { "id": 3 },
+    "usuarioEntrega": { "id": 7, "nombre": "Juan Pérez" }
+  },
+  {
+    "id": 2,
+    "cantidad": 10,
+    "fechaEntrega": "2025-07-25T10:15:30.000Z",
+    "idInventario": { "id": 12, "producto": "Tóner HP" },
+    "idSolicitud": { "id": 4 },
+    "usuarioEntrega": { "id": 5, "nombre": "Laura Martínez" }
+  }
+]
+
+```
+
+---
+
+## Obtener una entrega por ID
+
+Este endpoint permite obtener los datos de una entrega específica usando su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/entrega-material/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/entrega-material/1
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "cantidad": 5,
+  "fechaEntrega": "2025-07-26T15:32:45.000Z",
+  "idInventario": { "id": 10, "producto": "Papel Bond" },
+  "idSolicitud": { "id": 3 },
+  "usuarioEntrega": { "id": 7, "nombre": "Juan Pérez" }
+}
+
+```
+
+---
+
+## Crear entrega de material
+
+Este endpoint permite registrar una nueva entrega de material. El usuario autenticado se registra automáticamente como quien realizó la entrega.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/entrega-material
+
+### Endpoint
+```bash
+POST http://localhost:3000/entrega-material
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "cantidad": 8,
+  "idInventario": 10,
+  "idSolicitud": 3
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "cantidad": 8,
+  "fechaEntrega": "2025-07-26T16:45:12.000Z",
+  "idInventario": { "id": 10, "producto": "Papel Bond" },
+  "idSolicitud": { "id": 3 },
+  "usuarioEntrega": { "id": 9, "nombre": "Carlos Ramírez" }
+}
+
+```
+
+---
+
+## Actualizar entrega de material
+
+Este endpoint permite modificar una entrega existente. Puedes cambiar la cantidad, el inventario o la solicitud asociada.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/entrega-material/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/entrega-material/3
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "cantidad": 12,
+  "idInventario": 11,
+  "idSolicitud": 4
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "cantidad": 12,
+  "fechaEntrega": "2025-07-26T16:45:12.000Z",
+  "idInventario": { "id": 11, "producto": "Cartuchos de tinta" },
+  "idSolicitud": { "id": 4 },
+  "usuarioEntrega": { "id": 9, "nombre": "Carlos Ramírez" }
+}
+
+```
+
+---
+
+## Eliminar entrega de material
+
+Este endpoint permite eliminar una entrega del sistema usando su`:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/entrega-material/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/entrega-material/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Entrega de material eliminada correctamente"
+}
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

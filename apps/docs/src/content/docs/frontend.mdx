@@ -1,0 +1,72 @@
+---
+title: Requisitos No Funcionales - Tecnologías Frontend
+description: Documentación técnica de los requisitos no funcionales específicos sobre las tecnologías frontend usadas en el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Estos requisitos definen las tecnologías, herramientas y librerías seleccionadas para el desarrollo frontend del sistema, asegurando un stack moderno, eficiente, tipado estático, gestión de estado adecuada y experiencia enriquecida para el usuario.
+
+## Objetivo
+
+Garantizar el uso de tecnologías probadas y actualizadas para construir una interfaz robusta, mantenible y eficiente, que facilite el desarrollo, la reutilización de componentes y una experiencia de usuario óptima con capacidades avanzadas como validación, gráficos y notificaciones.
+
+## Detalle de Requisitos
+
+| Código | Descripción                                                                                                                                    | Prioridad |
+|--------|------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
+| RNF29  | Desarrollar la interfaz con React 18.3.1 y TypeScript 5.6.3 para tipado estático y componentes reutilizables.                                  | Esencial  |
+| RNF30  | Usar Vite 5.4.19 como herramienta de construcción (bundler) para optimizar tiempos de desarrollo y construcción del proyecto.                 | Esencial  |
+| RNF31  | Implementar componentes de UI con HeroUI/NextUI 2.7.11, Material-UI 7.2.0, Tailwind CSS 3.4.16 y Shadcn/UI 0.0.4.                               | Esencial  |
+| RNF32  | Gestionar estado con TanStack React Query 5.74.4 para caché inteligente y Axios 1.10.0 para comunicación HTTP.                                  | Esencial  |
+| RNF33  | Usar React Hook Form junto con validación Zod 3.25.67 para manejo eficiente de formularios y validaciones en el cliente.                      | Esencial  |
+| RNF34  | Integrar Chart.js 4.4.9 con React-Chartjs-2 5.3.0 y Recharts 2.15.3 para visualización interactiva de datos en el módulo de estadísticas.       | Esencial  |
+| RNF35  | Implementar sistema de notificaciones con React Hot Toast 2.5.2, SweetAlert2 11.22.2 y Sonner 2.0.3 según contexto de uso.                    | Esencial  |
+
+---
+
+## Consideraciones Técnicas
+
+<CardGrid stagger>
+  <Card title="React 18.3.1 + TypeScript 5.6.3" icon="react">
+    - Aprovechar las capacidades de React para construir UI declarativas y reutilizables combinadas con el tipado estático de TypeScript para mayor robustez y mantenimiento.
+  </Card>
+
+  <Card title="Vite 5.4.19" icon="lightning-bolt">
+    - Usar Vite como bundler para un ambiente de desarrollo rápido con recarga instantánea y optimización eficiente en producción.
+  </Card>
+
+  <Card title="Bibliotecas UI" icon="layers">
+    - Combinar HeroUI/NextUI para componentes accesibles y modernos, Material-UI para robustez y Tailwind CSS para estilos utilitarios. Shadcn/UI aporta componentes reactivos adicionales.
+  </Card>
+
+  <Card title="Gestión de Estado" icon="sync-alt">
+    - Utilizar TanStack React Query para caché y sincronización inteligente de datos remotos, junto con Axios para peticiones HTTP eficientes y controladas.
+  </Card>
+
+  <Card title="Formularios y Validaciones" icon="clipboard-check">
+    - Implementar React Hook Form para manejo optimizado de formularios con validaciones declarativas mediante Zod, asegurando integridad y UX fluida.
+  </Card>
+
+  <Card title="Visualización de Datos" icon="chart-bar">
+    - Incorporar Chart.js con React-Chartjs-2 y Recharts para construir gráficos interactivos y personalizables en interfaces analíticas.
+  </Card>
+
+  <Card title="Sistema de Notificaciones" icon="bell">
+    - Emplear React Hot Toast para notificaciones rápidas y contextuales, SweetAlert2 para alertas visualmente atractivas y Sonner para mensajes accesibles y modernos.
+  </Card>
+</CardGrid>
+
+## Recomendaciones de Uso
+
+- Mantener actualizadas las dependencias para aprovechar mejoras y correcciones de seguridad.
+- Seguir buenas prácticas de TypeScript y React para maximizar la calidad y mantenibilidad del código.
+- Escoger la biblioteca de UI más adecuada según el caso de uso concreto, aprovechando su ecosistema y personalización.
+- Implementar testing para formularios y componentes de datos para garantizar robustez ante cambios.
+- Monitorear y optimizar el rendimiento de las consultas HTTP y renders de componentes gráficos.
+- Usar notificaciones y alertas de forma contextual para brindar una experiencia clara y no invasiva al usuario.
+
+:::tip
+Adoptar un stack frontend moderno y tipado mejora la calidad del desarrollo y la experiencia final del usuario, facilitando escalabilidad y mantenibilidad del sistema.
+:::

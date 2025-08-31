@@ -1,0 +1,156 @@
+---
+title: Gestión de Áreas
+description: Endpoints para la gestión de áreas, incluyendo creación, actualización, obtención y eliminación.
+---
+
+## Listar áreas
+
+Este endpoint se utiliza para obtener la lista de todas las áreas registradas en el sistema.
+La respuesta será un arreglo de objetos JSON, donde cada objeto representa un área con sus datos.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/areas`
+
+### Endpoint
+```bash
+GET http://localhost:3000/areas
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombreArea": "Administración",
+    "idSede": { "id": 1, "nombre": "Sede Principal" },
+    "sitios": [ ... ],
+    "usuarios": [ ... ]
+  },
+  {
+    "id": 2,
+    "nombreArea": "Finanzas",
+    "idSede": { "id": 2, "nombre": "Sede Sur" },
+    "sitios": [ ... ],
+    "usuarios": [ ... ]
+  }
+]
+```
+
+---
+
+## Obtener un área por ID
+
+Este endpoint permite obtener una área específica proporcionando su `id`.
+
+**Método:** `GET`  
+**URL:** `http://localhost:3000/areas/:id`
+
+### Endpoint
+```bash
+GET http://localhost:3000/areas/1
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombreArea": "Administración",
+  "idSede": { "id": 1, "nombre": "Sede Principal" },
+  "sitios": [ ... ],
+  "usuarios": [ ... ]
+}
+```
+
+---
+
+## Crear área
+
+Este endpoint permite crear un nuevo registro de área enviando los datos en el cuerpo de la solicitud en formato JSON.
+
+**Método:** `POST`  
+**URL:** `http://localhost:3000/areas`
+
+### Endpoint
+```bash
+POST http://localhost:3000/areas
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombreArea": "Recursos Humanos",
+  "idSede": 1
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombreArea": "Recursos Humanos",
+  "idSede": { "id": 1, "nombre": "Sede Principal" },
+  "sitios": [],
+  "usuarios": []
+}
+```
+
+---
+
+## Actualizar área
+
+Este endpoint permite actualizar los datos de un área existente. Debes reemplazar `:id` con el ID del área a modificar.
+
+**Método:** `PUT`  
+**URL:** `http://localhost:3000/areas/:id`
+
+### Endpoint
+```bash
+PUT http://localhost:3000/areas/1
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombreArea": "Administración Actualizada",
+  "idSede": 1
+}
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombreArea": "Administración Actualizada",
+  "idSede": { "id": 1, "nombre": "Sede Principal" },
+  "sitios": [ ... ],
+  "usuarios": [ ... ]
+}
+```
+
+---
+
+## Eliminar área
+
+Este endpoint elimina un área existente del sistema. Debes reemplazar `:id` con el ID del área que deseas eliminar.
+
+**Método:** `DELETE`  
+**URL:** `http://localhost:3000/areas/:id`
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/areas/1
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Área eliminada correctamente"
+}
+```
+
+---
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

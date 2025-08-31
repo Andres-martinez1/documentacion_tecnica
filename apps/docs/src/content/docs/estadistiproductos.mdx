@@ -1,0 +1,84 @@
+---
+title: Estadísticas de Productos
+description: Vista para visualizar gráficas sobre uso, solicitudes y movimientos de productos.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Estadísticas de Productos
+
+La **Vista de Estadísticas de Productos** presenta una recopilación gráfica de datos clave sobre los productos del sistema. Su propósito es facilitar el análisis del uso y comportamiento de los productos en el inventario.
+
+---
+
+## Objetivo
+
+Permitir una visualización clara y accesible de la información relacionada con el uso, solicitudes y rotación de productos, apoyando la toma de decisiones operativas.
+
+---
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+
+  <Card title="Productos más solicitados" icon="bar-chart">
+    Muestra una gráfica de barras con la cantidad de productos solicitados por los usuarios. Este análisis permite identificar qué productos son más demandados en el sistema.
+  </Card>
+
+  <Card title=" Productos con mayor movimiento" icon="activity">
+    Presenta el ranking de productos con más movimientos en el inventario (entradas y salidas), permitiendo reconocer los elementos con mayor rotación.
+  </Card>
+
+</CardGrid>
+
+---
+
+## Flujo de Uso
+
+1. El usuario accede a la opción **Estadísticas > Productos** desde el menú lateral.
+2. Se cargan automáticamente las gráficas correspondientes:
+   - Productos más solicitados.
+   - Productos con mayor movimiento.
+3. El usuario puede analizar visualmente el comportamiento de los productos.
+4. Estas gráficas se actualizan dinámicamente con base en los movimientos reales del sistema.
+
+---
+
+## Consideraciones Técnicas
+
+- Las gráficas son generadas usando **Chart.js**.
+- El frontend está construido con **React**, **Heroicons**, y **TailwindCSS**.
+- Se utilizan endpoints tipo `GET` que consultan estadísticas agregadas desde la base de datos.
+- Los datos provienen de relaciones entre productos, movimientos y usuarios.
+- La vista es **responsive**, y se adapta tanto a escritorio como a dispositivos móviles.
+
+---
+
+## Recomendaciones de uso
+
+- Consultar esta vista periódicamente para monitorear la rotación del inventario.
+- Usar la información para planificar nuevas compras o redistribuir recursos.
+- Identificar patrones de uso por usuario o tipo de producto.
+
+---
+
+## Capturas referenciales
+
+:::gallery
+
+
+![Vista de estadísticas de productos](/uploads/c07b39e1-8a8d-495e-83d3-76f9ddcb52cc.png)
+_Gráficas de productos más solicitados y productos con mayor movimiento._
+
+:::
+
+---
+
+## Consideraciones Finales
+
+Esta vista está pensada como una herramienta de apoyo visual para entender el comportamiento del inventario, detectar anomalías o necesidades futuras. Su correcta interpretación puede optimizar la gestión del almacén o bodega.
+
+::tip
+Puedes complementar esta vista con reportes exportables o filtros personalizados por fecha o categoría.
+::
+

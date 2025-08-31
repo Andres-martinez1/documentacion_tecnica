@@ -1,0 +1,82 @@
+---
+title: Gestión de Tipos de Sitio
+description: Vista para consultar y administrar los tipos de sitio registrados.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Vista de Gestión de Tipos de Sitio** permite al usuario consultar, registrar, editar y eliminar los distintos tipos de sitio registrados en el sistema, como bodegas, ambientes, laboratorios, entre otros.
+
+## Objetivo
+
+Brindar una interfaz clara y funcional para administrar los tipos de sitio que sirven como clasificación de las ubicaciones físicas dentro del sistema.
+
+## Componentes de la Vista
+
+<CardGrid stagger>
+  <Card title="Tabla de Tipos de Sitio" icon="rows-3">
+    Muestra una tabla con los tipos de sitio existentes. Columnas visibles:
+    - ID
+    - Nombre
+    - # Sitios (cantidad de sitios asociados)
+
+    Incluye paginación y barra de búsqueda por nombre.
+  </Card>
+
+  <Card title="Filtro de Columnas" icon="panel-left">
+    Permite activar o desactivar la visualización de columnas específicas de la tabla como ID, Nombre y # Sitios. Esto ofrece una vista más personalizada según las necesidades del usuario.
+  </Card>
+
+  <Card title="Modal: Nuevo Tipo de Sitio" icon="plus">
+    Botón "Nuevo Tipo de Sitio" que abre un formulario emergente con:
+    - Campo de **Nombre** (obligatorio)
+
+    Permite añadir rápidamente un nuevo tipo sin salir de la vista principal. Incluye botones de **Cancelar** y **Crear**.
+  </Card>
+
+  <Card title="Modal: Editar Tipo de Sitio" icon="pencil">
+    Permite modificar un tipo de sitio existente desde el menú de acciones por fila. Se puede actualizar el nombre del tipo de sitio.
+  </Card>
+
+  <Card title="Eliminar Tipo de Sitio" icon="trash">
+    Opción disponible en el menú de acciones por fila. Al seleccionar eliminar, se muestra un cuadro de confirmación para evitar eliminaciones accidentales.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde **Sitios → Tipos de Sitio**.
+2. Puede:
+   - Consultar los tipos existentes.
+   - Buscar por nombre desde la barra de búsqueda.
+   - Crear nuevos tipos mediante el formulario.
+   - Editar o eliminar tipos existentes desde las acciones por fila.
+   - Personalizar columnas visibles en la tabla.
+3. Los cambios se reflejan automáticamente en la vista y se vinculan con los sitios existentes.
+
+:::tip
+Los tipos de sitio permiten clasificar y organizar mejor los espacios registrados en el sistema. Es recomendable definir tipos claros y consistentes.
+:::
+
+## Consideraciones Técnicas
+
+- Implementada con **React** y **TailwindCSS**.
+- La tabla incluye búsqueda en vivo y paginación.
+- Los formularios emergentes (modales) validan los campos obligatorios.
+- La cantidad de sitios por tipo se calcula en tiempo real y se muestra como una columna informativa.
+- La eliminación de un tipo de sitio que tenga sitios asociados puede estar restringida según las reglas del sistema.
+
+:::tip
+Evita eliminar tipos de sitio que estén en uso activo. Asegúrate de reasignar los sitios antes de eliminar un tipo.
+:::
+
+## Recomendaciones de Uso
+
+- Crea nombres descriptivos para cada tipo de sitio.
+- Mantén actualizada la lista según los cambios operativos o estructurales.
+- Usa el buscador y el filtro de columnas para trabajar de forma más eficiente.
+- Verifica si un tipo tiene sitios asociados antes de eliminarlo para evitar conflictos.
+
+:::tip
+Una buena clasificación facilita la búsqueda, filtrado y análisis de los sitios registrados en el sistema.
+:::

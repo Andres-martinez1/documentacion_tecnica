@@ -1,0 +1,181 @@
+---
+title: Gestión de Tipo de sitios
+description: Endpoints para la gestión de Tipo de sitios, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todos las Tipo de sitios
+
+Este endpoint se utiliza para obtener la lista completa de Tipo de sitios registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/tipo-sitio
+
+### Endpoint
+```bash
+GET http://localhost:3000/tipo-sitio
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Bodega"
+  },
+  {
+    "id": 2,
+    "nombre": "Laboratorio"
+  }
+]
+
+```
+---
+
+## Obtener un Tipo de sitio por ID
+
+Consulta los datos de una Tipo de sitios específica a partir de su  `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/tipo-sitio/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/tipo-sitio/1
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Bodega"
+}
+
+```
+
+---
+
+## Crear nuevo tipo de sitio
+
+Este endpoint permite registrar un nuevo tipo de sitio en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/tipo-sitio
+
+### Endpoint
+```bash
+POST http://localhost:3000/tipo-sitio
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Centro de acopio"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Centro de acopio"
+}
+```
+---
+
+## Actualizar tipo de sitio existente
+
+Permite modificar la información de un tipo de sitio ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/tipo-sitio/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/tipo-sitio/2
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Laboratorio de Electrónica"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 2,
+  "nombre": "Laboratorio de Electrónica"
+}
+
+```
+
+---
+
+## Eliminar tipo de sitio
+
+Elimina una tipo de sitio del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/tipo-sitio/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/tipo-sitio/1
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Tipo de sitio eliminado correctamente"
+}
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/tipo-sitio/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/tipo-sitio/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 10,
+    "nombre": "Juan Rodríguez",
+    "email": "juan@sena.edu.co"
+  }
+}
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

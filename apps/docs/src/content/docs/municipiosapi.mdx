@@ -1,0 +1,189 @@
+---
+title: Gestión de Municipios  
+description: Endpoints para la gestión de municipios, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todos los municipios
+
+Este endpoint se utiliza para obtener la lista completa de municipios registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/municipios
+
+### Endpoint
+```bash
+GET http://localhost:3000/municipios
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Medellín",
+    "departamento": "Antioquia"
+  },
+  {
+    "id": 2,
+    "nombre": "Cali",
+    "departamento": "Valle del Cauca"
+  }
+]
+
+```
+---
+
+## Obtener un municipio por ID
+
+Este endpoint permite obtener los detalles de un municipio específico usando su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/municipios/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/municipios/1
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Medellín",
+  "departamento": "Antioquia"
+}
+
+
+```
+
+---
+
+## Crear nuevo municipio
+
+Este endpoint permite registrar un nuevo municipio en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/municipios
+
+### Endpoint
+```bash
+POST http://localhost:3000/municipios
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Barranquilla",
+  "departamento": "Atlántico"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Barranquilla",
+  "departamento": "Atlántico"
+}
+
+```
+---
+
+## Actualizar municipio existente
+
+Este endpoint permite modificar los datos de un municipio existente. Se debe proporcionar su `id`.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/municipios/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/municipios/3
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombre": "Barranquilla",
+  "departamento": "Atlántico Norte"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombre": "Barranquilla",
+  "departamento": "Atlántico Norte"
+}
+
+```
+
+---
+
+## Eliminar municipio
+
+Este endpoint permite eliminar un municipio registrado usando su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/municipios/:id
+
+### Endpoint
+```bash
+DELETE DELETE http://localhost:3000/municipios/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Municipio eliminado correctamente"
+}
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Ana Ruiz",
+    "email": "ana@sena.edu.co"
+  }
+}
+
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

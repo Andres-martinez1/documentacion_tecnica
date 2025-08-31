@@ -1,0 +1,85 @@
+---
+title: Módulo de Alertas y Notificaciones
+description: Documentación técnica para la gestión de alertas y notificaciones en el sistema, incluyendo confirmaciones, éxito, errores y validaciones.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+
+El módulo de alertas y notificaciones proporciona mecanismos visuales para informar al usuario sobre eventos y resultados de operaciones, garantizando comunicación clara y efectiva durante la interacción con el sistema.
+
+## Objetivo
+
+Asegurar una comunicación inmediata y adecuada con el usuario mediante alertas de confirmación, éxito, error y advertencias, así como validaciones personalizadas que mejoren la experiencia y prevengan errores de operación.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Alertas de Confirmación" icon="exclamation-triangle">
+    - Mostrar alerta de confirmación antes de eliminar cualquier registro para evitar acciones accidentales.
+  </Card>
+
+  <Card title="Alertas de Éxito" icon="check-circle">
+    - Mostrar alerta de éxito al completar correctamente operaciones CRUD (Crear, Leer, Actualizar, Eliminar).
+  </Card>
+
+  <Card title="Alertas de Error" icon="times-circle">
+    - Notificar al usuario con una alerta visible cuando una operación falle o no se pueda completar.
+  </Card>
+
+  <Card title="Alertas de Advertencia" icon="exclamation-circle">
+    - Mostrar alertas de advertencia para indicar validaciones de formularios que requieren atención.
+  </Card>
+
+  <Card title="Validación de Campos Obligatorios" icon="clipboard-check">
+    - Validar campos obligatorios mostrando alertas personalizadas si no se completan correctamente.
+  </Card>
+
+  <Card title="Validación de Formatos" icon="file-alt">
+    - Alertar sobre formatos de datos incorrectos (e.g., formato de email, números) mediante mensajes claros y específicos.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. Antes de eliminar cualquier registro, el sistema mostrará un diálogo de confirmación solicitando aprobación.
+2. Al completar una operación de creación, actualización o eliminación correctamente, se mostrará una alerta de éxito.
+3. Si ocurre un error durante cualquier operación, se notificará al usuario con una alerta de error visible y explicativa.
+4. Durante la introducción de datos en formularios, se mostrarán alertas de advertencia cuando se incumplan validaciones específicas.
+5. Los campos obligatorios son validados en tiempo real y al enviar formularios, mostrando alertas personalizadas para información incompleta.
+6. Validaciones adicionales comprueban el formato correcto de los datos ingresados, alertando en caso de inconsistencias.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                                            | Prioridad  |
+|--------|----------------------------------------------------------------------------------------|------------|
+| RF108  | Mostrar alerta de confirmación antes de eliminar cualquier registro.                   | Esencial   |
+| RF109  | Mostrar alerta de éxito al completar operaciones CRUD.                                | Esencial   |
+| RF110  | Mostrar alerta de error cuando falle una operación.                                   | Esencial   |
+| RF111  | Mostrar alerta de advertencia para validaciones de formularios.                       | Esencial   |
+| RF112  | Validar campos obligatorios con alertas personalizadas.                              | Esencial   |
+| RF113  | Alertar sobre formatos de datos incorrectos.                                          | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.8** utilizando componentes visuales Starlight para alertas y notificaciones.
+- Uso de iconografía distintiva para cada tipo de alerta que facilita la identificación y respuesta del usuario.
+- Integración con sistemas de formularios reactivos para validación en tiempo real.
+- Manejo de estados y mensajes claros para maximizar la comprensión y minimizar errores.
+- Soporte para extensiones y personalización en los mensajes y comportamientos según las necesidades del negocio.
+- Diseño accesible y responsivo para asegurar usabilidad en diferentes dispositivos y escenarios.
+
+## Recomendaciones de Uso
+
+- Mantener consistencia en los mensajes de alerta para evitar confusión.
+- Personalizar mensajes según contexto para mejorar la empatía y claridad hacia el usuario.
+- Aplicar validaciones estrictas en formularios para minimizar errores antes de procesar datos.
+- Utilizar confirmaciones en operaciones críticas para prevenir acciones no deseadas.
+- Probar exhaustivamente los flujos de alerta para asegurar su correcto funcionamiento bajo diferentes escenarios.
+
+:::tip
+Una buena estrategia de alertas mejora significativamente la experiencia de usuario y reduce errores operativos críticos.
+:::

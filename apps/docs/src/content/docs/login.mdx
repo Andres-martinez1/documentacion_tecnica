@@ -1,0 +1,73 @@
+---
+title: Módulo de Autenticación (Login)
+description: Control de ingreso al sistema según el rol y permisos de cada usuario.
+
+---
+
+# Módulo de Autenticación
+
+El módulo de inicio de sesión es la **puerta de entrada al sistema Inovasoft**. Su función principal es permitir que cada usuario pueda ingresar de forma segura, usando su nombre de usuario y contraseña.
+
+:::tip
+El sistema está diseñado con autenticación basada en roles, lo que garantiza una navegación segura y personalizada.
+:::
+
+También se encarga de reconocer quién es el usuario, qué rol tiene (por ejemplo: **administrador**, **responsable de bodega**, etc.), y qué partes del sistema puede usar según sus permisos asignados.
+
+---
+
+## ¿Qué hace este módulo?
+
+- Verifica la identidad del usuario (usuario y contraseña).
+- Reconoce el rol y permisos que tiene asignados.
+- Redirige al área correspondiente, según el tipo de usuario.
+- Protege la sesión mientras el usuario navega por el sistema.
+- Impide el ingreso a personas no autorizadas.
+
+:::info
+La autenticación utiliza tecnologías seguras para cifrar contraseñas y validar sesiones, como **JWT (JSON Web Token)**.
+:::
+
+---
+
+## ¿Cómo funciona el proceso?
+
+1. El usuario accede a la página de inicio de sesión.
+2. Escribe su nombre de usuario y contraseña.
+3. El sistema revisa:
+   - Si el usuario existe.
+   - Si está activo.
+   - Si la contraseña es correcta.
+4. Si todo está bien:
+   - Se inicia sesión de forma segura.
+   - El sistema carga su perfil completo (rol, área, permisos, etc.).
+   - Se redirige al módulo que le corresponde.
+5. Si algo falla:
+   - Se muestra el mensaje: **"Credenciales inválidas"**.
+
+:::success
+Si las credenciales son válidas, el sistema cargará automáticamente la interfaz adecuada según el rol del usuario.
+:::
+
+---
+
+## Seguridad y buenas prácticas
+
+- Las contraseñas son cifradas antes de almacenarse.
+- Las sesiones están protegidas mediante tokens temporales.
+- Los intentos de acceso no válidos se pueden registrar para su análisis.
+- Solo usuarios activos pueden acceder al sistema.
+
+:::warning
+Evita compartir tus credenciales con otras personas. Cada usuario es responsable de las acciones realizadas en su sesión.
+:::
+
+---
+
+## Soporte
+
+En caso de olvido de contraseña o problemas de acceso, los usuarios deben comunicarse con el administrador del sistema para restablecer su cuenta.
+
+:::tip
+Este módulo garantiza un acceso seguro y personalizado, alineado con los estándares de ciberseguridad institucionales.
+:::

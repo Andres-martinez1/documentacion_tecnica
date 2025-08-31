@@ -1,0 +1,305 @@
+---
+title: Gestión de usuarios
+description: Endpoints para la gestión de usuarios, incluyendo creación, actualización, eliminación y consultas por ID.  
+---
+
+## Listar todas los usuarios
+
+Este endpoint se utiliza para obtener la lista completa de usuarios registrados.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/usuarios
+
+### Endpoint
+```bash
+GET http://localhost:3000/usuarios
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Juan",
+    "apellido": "Pérez",
+    "cedula": "123456789",
+    "email": "juan@sena.edu.co",
+    "telefono": "3001234567",
+    "rol": {
+      "id": 2,
+      "nombre_rol": "Instructor"
+    },
+    "idArea": {
+      "id": 1,
+      "nombre": "Biotecnología"
+    },
+    "idFichaFormacion": {
+      "id": 3,
+      "numeroFicha": "2541234"
+    }
+  }
+]
+
+```
+---
+
+## Obtener un usuario  por ID
+
+Consulta los datos de un usuario  específico a partir de su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/usuarios/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/usuarios/1
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "cedula": "123456789",
+  "email": "juan@sena.edu.co",
+  "telefono": "3001234567",
+  "rol": { "id": 2, "nombre_rol": "Instructor" },
+  "idArea": { "id": 1, "nombre": "Biotecnología" },
+  "idFichaFormacion": { "id": 3, "numeroFicha": "2541234" }
+}
+
+```
+
+---
+
+## Crear nuevo usuario 
+
+Este endpoint permite registrar un nuevo usuario en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/usuarios
+
+### Endpoint
+```bash
+POST http://localhost:3000/usuarios
+
+```
+
+### Ejemplo de Solicitud 
+```json
+{
+  "nombre": "Carlos",
+  "apellido": "Ramírez",
+  "cedula": "987654321",
+  "email": "carlos@sena.edu.co",
+  "telefono": "3101234567",
+  "password": "secreta123",
+  "idArea": 2,
+  "idFichaFormacion": 1,
+  "rol": 3
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 6,
+  "nombre": "Carlos",
+  "apellido": "Ramírez",
+  "cedula": "987654321",
+  "email": "carlos@sena.edu.co",
+  "telefono": "3101234567",
+  "rol": { "id": 3, "nombre_rol": "Aprendiz" },
+  "idArea": { "id": 2, "nombre": "Salud" },
+  "idFichaFormacion": { "id": 1, "numeroFicha": "2435643" }
+}
+
+```
+---
+
+## Actualizar usuario   existente
+
+Permite modificar la información de un usuario  ya existente.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/usuarios/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/usuarios/2
+```
+
+### Ejemplo de Solicitud
+```json
+{
+  "telefono": "3019999999",
+  "password": "nuevacontraseña"
+}
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 6,
+  "nombre": "Carlos",
+  "apellido": "Ramírez",
+  "cedula": "987654321",
+  "email": "carlos@sena.edu.co",
+  "telefono": "3019999999",
+  "rol": { "id": 3, "nombre_rol": "Aprendiz" },
+  "idArea": { "id": 2, "nombre": "Salud" },
+  "idFichaFormacion": { "id": 1, "numeroFicha": "2435643" }
+}
+```
+
+---
+
+## Eliminar usuario  
+
+Elimina un usuario  del sistema por su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/usuarios/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/usuarios/3
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "usuario  eliminado correctamente"
+}
+```
+
+
+---
+
+## Estadísticas mensuales por rol
+
+Devuelve el total de solicitudes y entregas por mes, agrupadas por rol.
+
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/usuarios/estadisticas/mensuales-por-rol
+
+### Endpoint
+```bash
+GET http://localhost:3000/usuarios/estadisticas/mensuales-por-rol
+
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "rol": "Aprendiz",
+    "mes": "August   ",
+    "total_solicitudes": 45,
+    "total_entregas": 30
+  }
+]
+
+```
+
+
+## Distribución de usuarios por rol
+
+Retorna cuántos usuarios hay por cada rol en el sistema.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/usuarios/estadisticas/por-rol
+
+### Endpoint
+```bash
+GET http://localhost:3000/usuarios/estadisticas/por-rol
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "nombreRol": "Instructor",
+    "cantidad": 15
+  },
+  {
+    "nombreRol": "Aprendiz",
+    "cantidad": 40
+  }
+]
+
+```
+
+## Usuarios con más solicitudes
+
+Muestra los 10 usuarios que más solicitudes han realizado.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/usuarios/usuarios-top-solicitudes
+
+### Endpoint
+```bash
+GET http://localhost:3000/usuarios/usuarios-top-solicitudes
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 3,
+    "nombre": "Ana",
+    "apellido": "Gómez",
+    "total_solicitudes": 25
+  },
+  {
+    "id": 7,
+    "nombre": "Luis",
+    "apellido": "Martínez",
+    "total_solicitudes": 20
+  }
+]
+
+```
+
+---
+
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/productos/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/productos/usuario/perfil
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 7,
+    "nombre": "Laura Gómez",
+    "email": "laura@sena.edu.co"
+  }
+}
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.

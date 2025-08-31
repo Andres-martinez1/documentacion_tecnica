@@ -1,0 +1,110 @@
+---
+title: Gestión de Solicitudes, Detalle de Solicitud, Entrega de Material y Movimientos
+description: Documentación técnica para administrar solicitudes, detalle, entregas y movimientos de materiales en el sistema.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+La **Gestión de Solicitudes** permite administrar el ciclo completo de solicitudes de elementos, el detalle asociado a cada solicitud, la entrega de materiales y el registro de movimientos relacionados con el inventario.
+
+## Objetivo
+
+Brindar un control integral y eficiente para registrar, actualizar, buscar, listar y gestionar solicitudes, su detalle, entregas y movimientos, facilitando el seguimiento y auditoría de materiales.
+
+## Componentes y Funcionalidades
+
+<CardGrid stagger>
+  <Card title="Gestión de Solicitudes" icon="clipboard-list">
+    Funcionalidades para:
+    - Registrar nuevas solicitudes de elementos.
+    - Actualizar y modificar información de solicitudes.
+    - Buscar solicitudes por nombre, estado o fecha.
+    - Listar todas las solicitudes realizadas.
+    - Visualizar solicitudes con estados: APROBADA, RECHAZADA, PENDIENTE.
+    - Filtrar y ordenar columnas de la tabla de solicitudes.
+  </Card>
+
+  <Card title="Detalle de la Solicitud" icon="list-check">
+    Funcionalidades para:
+    - Agregar elementos al detalle de una solicitud.
+    - Actualizar información de los elementos del detalle.
+    - Eliminar elementos del detalle.
+    - Buscar elementos por nombre, cantidad o estado (opcional).
+  </Card>
+
+  <Card title="Entrega de Material" icon="truck">
+    Funcionalidades para:
+    - Registrar entregas de materiales vinculadas a solicitudes.
+    - Consultar entregas por solicitud o fecha.
+    - Actualizar información de entregas.
+    - Eliminar entregas registradas.
+    - Listar todas las entregas realizadas.
+  </Card>
+
+  <Card title="Movimientos de Materiales" icon="arrows-spin">
+    Funcionalidades para:
+    - Registrar movimientos de materiales en inventario.
+    - Actualizar información de movimientos.
+    - Listar todos los movimientos registrados.
+    - Buscar movimientos por tipo, fecha o inventario.
+    - Eliminar movimientos.
+  </Card>
+</CardGrid>
+
+## Flujo de Uso
+
+1. El usuario accede desde el menú principal a la sección **Solicitudes y Materiales**.
+2. Puede:
+   - Crear y gestionar solicitudes de elementos.
+   - Administrar los detalles específicos de cada solicitud.
+   - Registrar y controlar entregas de materiales.
+   - Gestionar movimientos de inventario relacionados.
+   - Utilizar filtros y búsquedas para localizar registros específicos.
+   - Visualizar el estado de cada solicitud de forma clara y ordenada.
+
+## Requerimientos Funcionales
+
+| Código | Descripción                                                                                  | Prioridad  |
+|--------|----------------------------------------------------------------------------------------------|------------|
+| RF33   | Registrar una solicitud de elementos.                                                       | Esencial   |
+| RF34   | Actualizar información de una solicitud.                                                    | Esencial   |
+| RF35   | Buscar solicitudes por nombre, estado o fecha.                                              | Esencial   |
+| RF36   | Listar todas las solicitudes realizadas.                                                   | Esencial   |
+| RF37   | Permitir visualizar solicitudes con estados: APROBADA, RECHAZADA, PENDIENTE.                | Esencial   |
+| RF38   | Permitir filtrar y ordenar columnas de la tabla de solicitudes.                             | Esencial   |
+| RF39   | Agregar elementos al detalle de una solicitud.                                             | Esencial   |
+| RF40   | Actualizar información de un elemento del detalle.                                         | Esencial   |
+| RF41   | Eliminar un elemento del detalle.                                                          | Esencial   |
+| RF42   | Buscar elementos del detalle por nombre, cantidad o estado.                                | Opcional   |
+| RF43   | Registrar la entrega de materiales por solicitud.                                          | Esencial   |
+| RF44   | Consultar entregas por solicitud o fecha.                                                  | Esencial   |
+| RF45   | Actualizar información de una entrega.                                                     | Esencial   |
+| RF46   | Eliminar una entrega.                                                                       | Esencial   |
+| RF47   | Listar todas las entregas realizadas.                                                      | Esencial   |
+| RF48   | Registrar un movimiento de materiales.                                                     | Esencial   |
+| RF49   | Actualizar información de un movimiento.                                                   | Esencial   |
+| RF50   | Listar todos los movimientos registrados.                                                 | Esencial   |
+| RF51   | Buscar movimientos por tipo, fecha o inventario.                                           | Esencial   |
+| RF52   | Eliminar un movimiento.                                                                     | Esencial   |
+
+---
+
+## Consideraciones Técnicas
+
+- Implementado con **Astro 2.4.3** utilizando componentes Starlight para una documentación clara y visual.
+- Integración de iconos representativos para facilitar la navegación y referencia rápida.
+- Soporte para listados paginados, búsquedas dinámicas y filtrado avanzado en tablas.
+- Validación estricta en formularios para mantener calidad y coherencia de datos.
+- Visualización clara de estados en solicitudes para mejores decisiones operativas.
+- Modularidad para permitir futuras extensiones o integraciones.
+
+## Recomendaciones de Uso
+
+- Mantener actualizados los estados de las solicitudes para un mejor seguimiento.
+- Usar los filtros y opciones de orden para optimizar la gestión y búsqueda de registros.
+- Confirmar datos antes de eliminar detalles, entregas o movimientos para evitar errores.
+- Realizar auditorías periódicas de movimientos y entregas para mantener la integridad del inventario.
+
+:::tip
+Usa las funcionalidades de filtro y orden para agilizar la administración de solicitudes y sus movimientos asociados.
+:::

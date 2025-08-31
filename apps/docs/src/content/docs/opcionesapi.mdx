@@ -1,0 +1,249 @@
+---
+title: Gestión de Opciones  
+description: Endpoints para la gestión de opciones del sistema, incluyendo creación, actualización, eliminación y consulta.  
+---
+
+## Listar todas las opciones
+
+Este endpoint se utiliza para obtener la lista completa de opciones registradas.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/opciones
+
+### Endpoint
+```bash
+GET http://localhost:3000/opciones
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombreModulo": "Gestión de Usuarios",
+    "opciones": []
+  },
+  {
+    "id": 2,
+    "nombreModulo": "Inventario",
+    "opciones": []
+  }
+]
+
+
+
+```
+
+---
+
+## Listar módulos con sus opciones
+
+Este endpoint permite obtener todos los módulos junto con sus opciones asociadas.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/modulos/con-opciones
+
+### Endpoint
+```bash
+GET http://localhost:3000/modulos/con-opciones
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+[
+  {
+    "id": 1,
+    "nombreModulo": "Gestión de Usuarios",
+    "opciones": [
+      {
+        "id": 1,
+        "nombreOpcion": "Ver usuarios",
+        "rutaFrontend": "/usuarios"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombreModulo": "Inventario",
+    "opciones": [
+      {
+        "id": 2,
+        "nombreOpcion": "Ver inventario",
+        "rutaFrontend": "/inventario"
+      }
+    ]
+  }
+]
+
+
+```
+
+---
+
+## Obtener un módulo por ID
+
+Este endpoint permite obtener los detalles de un módulo específico usando su `id`.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/modulos/:id
+
+### Endpoint
+```bash
+GET http://localhost:3000/modulos/1
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 1,
+  "nombreModulo": "Gestión de Usuarios",
+  "opciones": []
+}
+
+
+
+```
+
+---
+
+## Crear nuevo módulo
+
+Este endpoint permite registrar un nuevo módulo en el sistema.
+
+**Método:** `POST`  
+**URL:** http://localhost:3000/modulos
+
+### Endpoint
+```bash
+POST http://localhost:3000/modulos
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombreModulo": "Reportes"
+}
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombreModulo": "Reportes",
+  "opciones": []
+}
+
+
+```
+---
+
+## Actualizar módulo existente
+
+Este endpoint permite modificar los datos de un módulo existente. Se debe proporcionar su `id`.
+
+**Método:** `PUT`  
+**URL:** http://localhost:3000/modulos/:id
+
+### Endpoint
+```bash
+PUT http://localhost:3000/modulos/3
+
+
+
+
+```
+
+### Ejemplo de solicitud
+```json
+{
+  "nombreModulo": "Gestión de Reportes"
+}
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "id": 3,
+  "nombreModulo": "Gestión de Reportes",
+  "opciones": []
+}
+
+```
+
+---
+
+## Eliminar ficha de formación
+
+Este endpoint permite eliminar un módulo usando su `:id` 
+
+**Método:** `DELETE`  
+**URL:** http://localhost:3000/modulos/:id
+
+### Endpoint
+```bash
+DELETE http://localhost:3000/modulos/3
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Módulo eliminado correctamente"
+}
+
+
+```
+## Obtener usuario autenticado
+
+Este endpoint permite verificar si un usuario está autenticado correctamente.
+
+**Método:** `GET`  
+**URL:** http://localhost:3000/inventario/usuario/perfil
+
+### Endpoint
+```bash
+GET http://localhost:3000/inventario/usuario/perfil
+
+
+
+
+```
+
+### Ejemplo de respuesta
+```json
+{
+  "message": "Usuario autenticado correctamente",
+  "user": {
+    "idUsuario": 5,
+    "nombre": "Ana Ruiz",
+    "email": "ana@sena.edu.co"
+  }
+}
+
+
+---
+
+
+```
+
+## Seguridad y permisos
+
+- Todos los endpoints requieren **autenticación** y **permisos específicos** mediante `@RutaProtegida`.
+- El guard `PermisosGuard` valida los permisos asignados al usuario antes de ejecutar cada operación.
