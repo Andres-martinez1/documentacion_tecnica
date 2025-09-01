@@ -1,0 +1,110 @@
+---
+title: "Diagrama Entidad Relación"
+description: "Documentación con el diagrama entidad relación del sistema."
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+El siguiente diagrama representa la **estructura del Diagrama Entidad Relación (DER)** del sistema, mostrando entidades, atributos principales y las relaciones entre ellas.  
+Este modelo permite comprender cómo se organiza la información en la base de datos y cómo se conectan los diferentes procesos del sistema.
+
+![Diagrama Entidad Relación](../../assets/diagramaERD.png)
+
+---
+
+## Objetivo
+
+Definir las entidades del sistema, sus atributos y cómo se relacionan entre sí para dar soporte a los procesos de **gestión de productos, inventario, usuarios, roles, solicitudes, entregas y movimientos**.
+
+---
+
+## Entidades Principales
+
+<CardGrid stagger>
+  <Card title="Usuario" icon="user">
+    - id_usuario  
+    - nombre, apellido, email, contraseña  
+    - rol_id (relación con Rol)  
+    - Asociado a solicitudes, entregas y movimientos.  
+  </Card>
+
+  <Card title="Rol" icon="shield">
+    - id_rol  
+    - nombre, descripción  
+    - Relacionado con permisos y usuarios.  
+  </Card>
+
+  <Card title="Permiso" icon="lock">
+    - id_permiso  
+    - nombre, descripción  
+    - Define accesos y restricciones por rol.  
+  </Card>
+
+  <Card title="Producto" icon="box">
+    - id_producto  
+    - nombre, descripción, categoría, stock  
+    - Relacionado con inventario y movimientos.  
+  </Card>
+
+  <Card title="Inventario" icon="layers">
+    - id_inventario  
+    - cantidad_disponible  
+    - Conecta productos y movimientos.  
+  </Card>
+
+  <Card title="Solicitud" icon="file-text">
+    - id_solicitud  
+    - fecha, estado  
+    - Relación con usuario y detalle de solicitud.  
+  </Card>
+
+  <Card title="Entrega" icon="truck">
+    - id_entrega  
+    - fecha, responsable  
+    - Vinculada a movimientos de productos.  
+  </Card>
+
+  <Card title="Movimiento" icon="arrows-left-right">
+    - id_movimiento  
+    - tipo (entrada/salida), fecha  
+    - Relaciona productos e inventario.  
+  </Card>
+
+  <Card title="Categoría" icon="tag">
+    - id_categoria  
+    - nombre, descripción  
+    - Clasifica y agrupa productos.  
+  </Card>
+</CardGrid>
+
+---
+
+## Relaciones Destacadas
+
+1. **Usuario – Rol – Permiso**  
+   - Un usuario pertenece a un rol.  
+   - Un rol puede tener múltiples permisos.  
+
+2. **Producto – Inventario – Movimiento**  
+   - Un producto está vinculado al inventario.  
+   - Los movimientos (entrada/salida) actualizan el stock.  
+
+3. **Solicitud – DetalleSolicitud – Usuario**  
+   - Un usuario genera solicitudes.  
+   - Cada solicitud tiene un detalle asociado.  
+
+4. **Entrega – Movimiento – Responsable**  
+   - Las entregas registran los productos entrantes o salientes.  
+   - Están asociadas a movimientos e inventario.  
+
+---
+
+## Consideraciones Técnicas
+
+- El modelo soporta el **control de permisos por rol**, garantizando seguridad en la gestión.  
+- La relación **Movimiento–Inventario** asegura la trazabilidad del stock.  
+- La gestión de solicitudes y entregas conecta las operaciones de usuarios y administradores.  
+
+:::tip
+Este **Diagrama Entidad Relación (DER)** sirve como base para el **diseño de la base de datos** y la **implementación de la lógica de negocio**.
+:::

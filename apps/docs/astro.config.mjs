@@ -165,7 +165,6 @@ export default defineConfig({
         items: [
           { label: 'Diagrama Entidad Relacion', link: '/diagrama-entidad-relacion/' },
           { label: 'Diagrama Logico', link: '/diagrama-logico/' },
-          { label: 'Diagrama Fisico', link: '/diagrama-fisico/' },
           { label: 'Diagrama de Clases', link: '/diagrama-clases/' },
           { label: 'Diagrama de Secuencia', link: '/diagrama-secuencia/' },
           { label: 'Diagrama de Casos de Uso', link: '/diagrama-casos-uso/' },        
